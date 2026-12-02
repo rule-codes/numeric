@@ -133,11 +133,11 @@ let package = Package(
             name: "Symmetry Dimension",
             dependencies: [
                 .target(name: "Numeric"),
-                .product(name: "Symmetry", package: "symmetry", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Angle", package: "angle", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Scale", package: "scale", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Symmetry", package: "symmetry"),
+                .product(name: "Algebra", package: "algebra"),
+                .product(name: "Angle", package: "angle"),
+                .product(name: "Scale", package: "scale"),
+                .product(name: "Tagged", package: "tagged"),
             ]
         ),
         .testTarget(
@@ -145,11 +145,11 @@ let package = Package(
             dependencies: [
                 .target(name: "Symmetry Dimension"),
                 .target(name: "Numeric"),
-                .product(name: "Symmetry", package: "symmetry", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Angle", package: "angle", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Scale", package: "scale", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Symmetry", package: "symmetry"),
+                .product(name: "Algebra", package: "algebra"),
+                .product(name: "Angle", package: "angle"),
+                .product(name: "Scale", package: "scale"),
+                .product(name: "Tagged", package: "tagged"),
             ]
         ),
     ],
