@@ -12,6 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
+        .library(name: "Symmetry Dimension", targets: ["Symmetry Dimension"]),
         .library(name: "Numeric", targets: ["Numeric"]),
         .library(name: "Numeric Foundation Integration", targets: ["Numeric Foundation Integration"]),
         .library(name: "Numeric Test Support", targets: ["Numeric Test Support"]),
@@ -19,8 +20,17 @@ let package = Package(
     traits: [
         .trait(name: "Finite", description: "Numeric Finite integration"),
         .trait(name: "Complex", description: "Complex Numeric Relaxed integration"),
+        .trait(name: "Symmetry", description: "Symmetry Dimension: two-dimensional rotations by angle and shears by scale"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/symmetry", branch: "main"),
+        .package(
+            url: "https://github.com/rule-codes/algebra",
+            branch: "main",
+            traits: [.trait(name: "Symmetry", condition: .when(traits: ["Symmetry"]))]
+        ),
+        .package(url: "https://github.com/rule-codes/angle", branch: "main"),
+        .package(url: "https://github.com/rule-codes/scale", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
@@ -118,6 +128,29 @@ let package = Package(
                 .product(name: "Tolerance", package: "tolerance"),
             ],
             path: "Tests/Numeric Tests"
+        ),
+        .target(
+            name: "Symmetry Dimension",
+            dependencies: [
+                .target(name: "Numeric"),
+                .product(name: "Symmetry", package: "symmetry", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Angle", package: "angle", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Scale", package: "scale", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Symmetry"])),
+            ]
+        ),
+        .testTarget(
+            name: "Symmetry Dimension Tests",
+            dependencies: [
+                .target(name: "Symmetry Dimension"),
+                .target(name: "Numeric"),
+                .product(name: "Symmetry", package: "symmetry", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Angle", package: "angle", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Scale", package: "scale", condition: .when(traits: ["Symmetry"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Symmetry"])),
+            ]
         ),
     ],
     swiftLanguageModes: [.v6]
