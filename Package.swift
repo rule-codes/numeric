@@ -104,6 +104,7 @@ let package = Package(
             name: "Numeric Tests",
             dependencies: [
                 .target(name: "Numeric"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Tolerance", package: "tolerance"),
             ],
             path: "Tests/Numeric Tests"

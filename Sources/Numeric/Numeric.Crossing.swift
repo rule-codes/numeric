@@ -1,3 +1,5 @@
+public import Cardinal
+
 extension Numeric {
     /// Where a function first falls below zero along an interval, searched the same way on the CPU and on a GPU.
     public enum Crossing {}
@@ -9,43 +11,57 @@ extension Numeric.Crossing {
     /// to the end of the last half still below zero. A step that ends at or before `start` is passed over.
     @inlinable
     @inline(__always)
-    public static func first<Scalar: BinaryFloatingPoint, Count: BinaryInteger>(
+    public static func first<Scalar: BinaryFloatingPoint>(
         after start: Scalar,
         through end: Scalar,
-        steps: Count,
-        rounds: Count,
+        steps: Cardinal = 24,
+        rounds: Cardinal = 30,
         _ value: (Scalar) -> Scalar
     ) -> Scalar? {
+        let stepCount = Int(clamping: steps)
+        let roundCount = Int(clamping: rounds)
         var low = start
-        var step: Count = 1
-        while step <= steps {
-            let high = end * Scalar(step) / Scalar(steps)
+        var step = 1
+        while step <= stepCount {
+            let high = end * Scalar(step) / Scalar(stepCount)
             if high > low, value(high) < 0 {
                 var a = low
                 var b = high
-                var round: Count = 0
-                while round < rounds {
+                var round = 0
+                while round < roundCount {
                     let middle = (a + b) / 2
                     if value(middle) < 0 { b = middle } else { a = middle }
-                    round += 1
+                    round &+= 1
                 }
                 return b
             }
             low = Swift.max(low, high)
-            step += 1
+            step &+= 1
         }
         return nil
     }
 
-    /// The first place after `start` and up to `end` where `value` is below zero, or nil, walked in 24 steps and
-    /// narrowed by 30 halvings: `first(after:through:steps:rounds:_:)` with those counts.
+    @available(
+        *,
+        deprecated,
+        message: "rewrite: first(after: $0, through: $1, steps: Cardinal(UInt(clamping: $2)), rounds: Cardinal(UInt(clamping: $3)), $4)"
+    )
+    @_disfavoredOverload
     @inlinable
     @inline(__always)
     public static func first<Scalar: BinaryFloatingPoint>(
         after start: Scalar,
         through end: Scalar,
+        steps: Int,
+        rounds: Int,
         _ value: (Scalar) -> Scalar
     ) -> Scalar? {
-        first(after: start, through: end, steps: 24, rounds: 30, value)
+        first(
+            after: start,
+            through: end,
+            steps: Cardinal(UInt(clamping: steps)),
+            rounds: Cardinal(UInt(clamping: rounds)),
+            value
+        )
     }
 }

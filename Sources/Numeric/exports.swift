@@ -1,4 +1,5 @@
 @_exported public import Addition
+@_exported public import Cardinal
 @_exported public import Exponential
 @_exported public import Multiplication
 @_exported public import Pair

@@ -199,3 +199,15 @@ struct `Elementary Tests` {
         }
     #endif
 }
+
+extension `Elementary Tests` {
+
+    @available(*, deprecated)
+    @Test
+    func `The deprecated logGamma and intValue forward to lgamma and rawValue`() {
+        #expect(Double.math.logGamma(4.0) == Double.math.lgamma(4.0))
+        #expect(Float.math.logGamma(3.0) == Float.math.lgamma(3.0))
+        #expect(Numeric.Ternary.negative.intValue == Int(Numeric.Ternary.negative))
+        #expect(Numeric.Ternary.positive.intValue == 1)
+    }
+}

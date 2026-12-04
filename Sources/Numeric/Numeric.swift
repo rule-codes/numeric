@@ -1,3 +1,6 @@
+public import Quantizer
+public import Rounding
+
 public enum Numeric {
 
     public typealias `Protocol` = Swift::Numeric
@@ -22,4 +25,16 @@ extension Numeric {
         }
         return true
     }
+}
+
+extension Numeric {
+
+    @available(*, deprecated, message: "use Quantizable of module Quantizer")
+    public typealias Quantized = Quantizer::Quantized
+}
+
+extension Numeric {
+
+    @available(*, deprecated, message: "use Rounding of module Rounding")
+    public typealias Rounding = Rounding::Rounding
 }

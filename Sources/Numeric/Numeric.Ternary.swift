@@ -36,6 +36,10 @@ extension Numeric.Ternary {
 
 extension Numeric.Ternary {
 
+    @available(*, deprecated, renamed: "rawValue")
+    @inlinable
+    public var intValue: Int { rawValue }
+
     @inlinable
     public static func multiplying(
         _ lhs: Numeric.Ternary,

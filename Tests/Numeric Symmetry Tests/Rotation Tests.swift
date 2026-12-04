@@ -204,4 +204,15 @@
         }
 
     }
+
+    extension `Rotation Tests` {
+        @available(*, deprecated)
+        @Test
+        func `The deprecated quarter turns forward to init(phase:)`() {
+            typealias R = Symmetry.Rotation<2, Double>
+            #expect(R.quarterTurn == R(phase: .quarter))
+            #expect(R.halfTurn == R(phase: .half))
+            #expect(R.quarterTurnClockwise == R(phase: .threeQuarter))
+        }
+    }
 #endif

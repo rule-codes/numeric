@@ -51,5 +51,17 @@
             case .threeQuarter: self.init(cos: 0, sin: -1)
             }
         }
+
+        @available(*, deprecated, message: "rewrite: init(phase: .quarter)")
+        @inlinable
+        public static var quarterTurn: Self { Self(phase: .quarter) }
+
+        @available(*, deprecated, message: "rewrite: init(phase: .half)")
+        @inlinable
+        public static var halfTurn: Self { Self(phase: .half) }
+
+        @available(*, deprecated, message: "rewrite: init(phase: .threeQuarter)")
+        @inlinable
+        public static var quarterTurnClockwise: Self { Self(phase: .threeQuarter) }
     }
 #endif

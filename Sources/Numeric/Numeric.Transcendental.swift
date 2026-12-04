@@ -56,3 +56,6 @@ extension Numeric {
         static var math: Numeric.Math.Accessor<Self> { get }
     }
 }
+
+@available(*, deprecated, renamed: "Numeric.Transcendental")
+public typealias Transcendental = Numeric.Transcendental
