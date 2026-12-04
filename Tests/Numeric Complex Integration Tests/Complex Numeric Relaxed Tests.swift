@@ -15,24 +15,24 @@
             let c = Complex.Number<Double>(1, 1)
 
             let sum = Numeric.Relaxed.sum(a, b)
-            #expect(sum.realValue == 6)
-            #expect(sum.imaginaryValue == -2)
+            #expect(sum.real.value == 6)
+            #expect(sum.imaginary.value == -2)
 
             let product = Numeric.Relaxed.product(a, b)
-            #expect(product.realValue == 23)
-            #expect(product.imaginaryValue == 2)
+            #expect(product.real.value == 23)
+            #expect(product.imaginary.value == 2)
 
             let multiplyAdd = Numeric.Relaxed.multiplyAdd(a, b, c)
-            #expect(multiplyAdd.realValue == 24)
-            #expect(multiplyAdd.imaginaryValue == 3)
+            #expect(multiplyAdd.real.value == 24)
+            #expect(multiplyAdd.imaginary.value == 3)
 
             let rightScaled = Numeric.Relaxed.product(a, Double(2))
-            #expect(rightScaled.realValue == 4)
-            #expect(rightScaled.imaginaryValue == 6)
+            #expect(rightScaled.real.value == 4)
+            #expect(rightScaled.imaginary.value == 6)
 
             let leftScaled = Numeric.Relaxed.product(Double(2), a)
-            #expect(leftScaled.realValue == 4)
-            #expect(leftScaled.imaginaryValue == 6)
+            #expect(leftScaled.real.value == 4)
+            #expect(leftScaled.imaginary.value == 6)
         }
 
         @Test
@@ -42,24 +42,24 @@
             let c = Complex.Number<Float>(0.5, -1)
 
             let sum = Numeric.Relaxed.sum(a, b)
-            #expect(sum.realValue == -1.5)
-            #expect(sum.imaginaryValue == 2)
+            #expect(sum.real.value == -1.5)
+            #expect(sum.imaginary.value == 2)
 
             let product = Numeric.Relaxed.product(a, b)
-            #expect(product.realValue == 3.5)
-            #expect(product.imaginaryValue == 12)
+            #expect(product.real.value == 3.5)
+            #expect(product.imaginary.value == 12)
 
             let multiplyAdd = Numeric.Relaxed.multiplyAdd(a, b, c)
-            #expect(multiplyAdd.realValue == 4)
-            #expect(multiplyAdd.imaginaryValue == 11)
+            #expect(multiplyAdd.real.value == 4)
+            #expect(multiplyAdd.imaginary.value == 11)
 
             let rightScaled = Numeric.Relaxed.product(a, Float(-2))
-            #expect(rightScaled.realValue == -3)
-            #expect(rightScaled.imaginaryValue == 4)
+            #expect(rightScaled.real.value == -3)
+            #expect(rightScaled.imaginary.value == 4)
 
             let leftScaled = Numeric.Relaxed.product(Float(-2), a)
-            #expect(leftScaled.realValue == -3)
-            #expect(leftScaled.imaginaryValue == 4)
+            #expect(leftScaled.real.value == -3)
+            #expect(leftScaled.imaginary.value == 4)
         }
     }
 

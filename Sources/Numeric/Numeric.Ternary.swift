@@ -37,9 +37,6 @@ extension Numeric.Ternary {
 extension Numeric.Ternary {
 
     @inlinable
-    public var intValue: Int { rawValue }
-
-    @inlinable
     public static func multiplying(
         _ lhs: Numeric.Ternary,
         _ rhs: Numeric.Ternary

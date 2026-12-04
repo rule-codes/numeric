@@ -34,7 +34,7 @@ extension Numeric.Math.Accessor where T == Double {
     public func hypot(_ x: Double, _ y: Double) -> Double { Numeric.Math.hypot(x, y) }
 
     @inlinable
-    public func root(_ x: Double, _ n: Int) -> Double { Numeric.Math.root(x, n) }
+    public func root<Degree: BinaryInteger>(_ x: Double, _ n: Degree) -> Double { Numeric.Math.root(x, Int(clamping: n)) }
 
     @inlinable
     public func sin(_ x: Double) -> Double { Numeric.Math.sin(x) }
@@ -122,7 +122,7 @@ extension Numeric.Math.Accessor where T == Float {
     public func hypot(_ x: Float, _ y: Float) -> Float { Numeric.Math.hypot(x, y) }
 
     @inlinable
-    public func root(_ x: Float, _ n: Int) -> Float { Numeric.Math.root(x, n) }
+    public func root<Degree: BinaryInteger>(_ x: Float, _ n: Degree) -> Float { Numeric.Math.root(x, Int(clamping: n)) }
 
     @inlinable
     public func sin(_ x: Float) -> Float { Numeric.Math.sin(x) }
@@ -208,7 +208,7 @@ extension Numeric.Math.Accessor where T == Float {
         public func cbrt(_ x: Float16) -> Float16 { Numeric.Math.cbrt(x) }
 
         @inlinable
-        public func root(_ x: Float16, _ n: Int) -> Float16 { Numeric.Math.root(x, n) }
+        public func root<Degree: BinaryInteger>(_ x: Float16, _ n: Degree) -> Float16 { Numeric.Math.root(x, Int(clamping: n)) }
 
         @inlinable
         public func hypot(_ x: Float16, _ y: Float16) -> Float16 { Numeric.Math.hypot(x, y) }

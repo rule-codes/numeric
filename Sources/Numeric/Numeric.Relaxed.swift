@@ -16,6 +16,8 @@ extension Numeric.Relaxed {
     }
 
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: mirrors swift-numerics Relaxed.multiplyAdd(_:_:_:), held in lockstep with its Relaxed.sum and Relaxed.product.
     public static func multiplyAdd(_ a: Double, _ b: Double, _ c: Double) -> Double {
         c + a * b
     }
@@ -34,6 +36,8 @@ extension Numeric.Relaxed {
     }
 
     @inlinable
+    // swift-linter:disable:next compound identifier
+    // REASON: mirrors swift-numerics Relaxed.multiplyAdd(_:_:_:), held in lockstep with its Relaxed.sum and Relaxed.product.
     public static func multiplyAdd(_ a: Float, _ b: Float, _ c: Float) -> Float {
         c + a * b
     }
@@ -74,6 +78,8 @@ extension Numeric.Relaxed {
         }
 
         @inlinable
+        // swift-linter:disable:next compound identifier
+        // REASON: mirrors swift-numerics Relaxed.multiplyAdd(_:_:_:), held in lockstep with its Relaxed.sum and Relaxed.product.
         public static func multiplyAdd(
             _ a: Complex.Number<Double>,
             _ b: Complex.Number<Double>,
@@ -133,6 +139,8 @@ extension Numeric.Relaxed {
         }
 
         @inlinable
+        // swift-linter:disable:next compound identifier
+        // REASON: mirrors swift-numerics Relaxed.multiplyAdd(_:_:_:), held in lockstep with its Relaxed.sum and Relaxed.product.
         public static func multiplyAdd(
             _ a: Complex.Number<Float>,
             _ b: Complex.Number<Float>,

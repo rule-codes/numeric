@@ -138,23 +138,23 @@ struct `Elementary Tests` {
         @Test
         func `log Gamma Positive`() throws {
 
-            let result = Double.math.logGamma(1.0)
+            let result = Double.math.lgamma(1.0)
             #expect(try Tolerance(absolute: 1e-10).contains(result, 0.0))
 
-            let result2 = Double.math.logGamma(2.0)
+            let result2 = Double.math.lgamma(2.0)
             #expect(try Tolerance(absolute: 1e-10).contains(result2, 0.0))
 
-            let result3 = Double.math.logGamma(3.0)
+            let result3 = Double.math.lgamma(3.0)
             #expect(try Tolerance(absolute: 1e-10).contains(result3, Double.math.log(2.0)))
 
-            let result4 = Double.math.logGamma(4.0)
+            let result4 = Double.math.lgamma(4.0)
             #expect(try Tolerance(absolute: 1e-10).contains(result4, Double.math.log(6.0)))
         }
 
         @Test
         func `log Gamma Float`() throws {
 
-            let result: Float = Float.math.logGamma(3.0)
+            let result: Float = Float.math.lgamma(3.0)
             #expect(try Tolerance(absolute: 1e-5).contains(result, Float.math.log(2.0)))
         }
 
@@ -191,7 +191,7 @@ struct `Elementary Tests` {
         func `log Gamma And Sign Gamma Consistency`() throws {
 
             let x = 3.5
-            let logG = Double.math.logGamma(x)
+            let logG = Double.math.lgamma(x)
             let gamma = Double.math.tgamma(x)
             #expect(try Tolerance(absolute: 1e-10).contains(Double.math.exp(logG), gamma.magnitude))
 

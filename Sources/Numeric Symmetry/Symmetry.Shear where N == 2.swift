@@ -2,7 +2,7 @@
     public import Scale
     public import Symmetry
 
-    extension Shear where N == 2 {
+    extension Symmetry.Shear where N == 2 {
 
         @inlinable
         public static func horizontal(_ factor: Scale<1, Scalar>) -> Self

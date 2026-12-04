@@ -5,7 +5,7 @@
     public import Symmetry
     public import Tagged
 
-    extension Rotation where N == 2, Scalar: BinaryFloatingPoint & Numeric.Transcendental & Sendable {
+    extension Symmetry.Rotation where N == 2, Scalar: BinaryFloatingPoint & Numeric.Transcendental & Sendable {
 
         public var angle: Radian<Scalar> {
             get { Radian(_unchecked: Scalar._atan2(matrix[1][0], matrix[0][0])) }
@@ -41,19 +41,15 @@
             rotated(by: degrees.radians)
         }
 
+        /// The rotation by a whole number of quarter turns, counterclockwise, with exact entries 0, 1 and −1.
         @inlinable
-        public static var quarterTurn: Self {
-            Self(angle: Radian<Scalar>(_unchecked: Scalar.pi / 2))
-        }
-
-        @inlinable
-        public static var halfTurn: Self {
-            Self(angle: Radian<Scalar>(_unchecked: Scalar.pi))
-        }
-
-        @inlinable
-        public static var quarterTurnClockwise: Self {
-            Self(angle: Radian<Scalar>(_unchecked: -Scalar.pi / 2))
+        public init(phase: Symmetry.Phase) {
+            switch phase {
+            case .zero: self.init(cos: 1, sin: 0)
+            case .quarter: self.init(cos: 0, sin: 1)
+            case .half: self.init(cos: -1, sin: 0)
+            case .threeQuarter: self.init(cos: 0, sin: -1)
+            }
         }
     }
 #endif

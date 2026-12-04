@@ -12,15 +12,13 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Symmetry Dimension", targets: ["Symmetry Dimension"]),
         .library(name: "Numeric", targets: ["Numeric"]),
-        .library(name: "Numeric Foundation Integration", targets: ["Numeric Foundation Integration"]),
-        .library(name: "Numeric Test Support", targets: ["Numeric Test Support"]),
+        .library(name: "Numeric Symmetry", targets: ["Numeric Symmetry"]),
     ],
     traits: [
         .trait(name: "Finite", description: "Numeric Finite integration"),
         .trait(name: "Complex", description: "Complex Numeric Relaxed integration"),
-        .trait(name: "Symmetry", description: "Symmetry Dimension: two-dimensional rotations by angle and shears by scale"),
+        .trait(name: "Symmetry", description: "Numeric Symmetry: two-dimensional rotations by angle and shears by scale"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/symmetry", branch: "main"),
@@ -59,7 +57,6 @@ let package = Package(
             name: "Numeric Finite Integration Tests",
             dependencies: [
                 .target(name: "Numeric"),
-                .target(name: "Numeric Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Index", package: "index"),
@@ -72,7 +69,6 @@ let package = Package(
             name: "Numeric Complex Integration Tests",
             dependencies: [
                 .target(name: "Numeric"),
-                .target(name: "Numeric Test Support"),
                 .product(name: "Complex", package: "complex"),
             ],
             path: "Tests/Numeric Complex Integration Tests"
@@ -104,33 +100,16 @@ let package = Package(
             path: "Sources/Numeric Shims",
             publicHeadersPath: "include"
         ),
-
-        .target(
-            name: "Numeric Foundation Integration",
-            dependencies: [
-                .target(name: "Numeric")
-            ],
-            path: "Sources/Numeric Foundation Integration"
-        ),
-        .target(
-            name: "Numeric Test Support",
-            dependencies: [
-                .target(name: "Numeric"),
-                .product(name: "Tagged Test Support", package: "tagged"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Numeric Tests",
             dependencies: [
                 .target(name: "Numeric"),
-                .target(name: "Numeric Test Support"),
                 .product(name: "Tolerance", package: "tolerance"),
             ],
             path: "Tests/Numeric Tests"
         ),
         .target(
-            name: "Symmetry Dimension",
+            name: "Numeric Symmetry",
             dependencies: [
                 .target(name: "Numeric"),
                 .product(name: "Symmetry", package: "symmetry"),
@@ -141,9 +120,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Symmetry Dimension Tests",
+            name: "Numeric Symmetry Tests",
             dependencies: [
-                .target(name: "Symmetry Dimension"),
+                .target(name: "Numeric Symmetry"),
                 .target(name: "Numeric"),
                 .product(name: "Symmetry", package: "symmetry"),
                 .product(name: "Algebra", package: "algebra"),

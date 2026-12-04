@@ -1,5 +1,4 @@
 import Numeric
-import Numeric_Test_Support
 import Testing
 
 enum `Relaxed Tests` {}
