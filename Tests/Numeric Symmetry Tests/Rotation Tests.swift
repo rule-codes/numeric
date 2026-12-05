@@ -35,7 +35,7 @@
 
         @Test
         func `Initialize from degrees`() {
-            let rotation = Symmetry.Rotation<2, Double>(degrees: Degree(90))
+            let rotation = Symmetry.Rotation<2, Double>(degrees: Angle.Degree.Value(90))
 
             #expect(abs(rotation.matrix[0][0]) < 1e-10)
             #expect(abs(rotation.matrix[1][1]) < 1e-10)
@@ -125,7 +125,7 @@
 
         @Test
         func `Composition with inverse yields identity`() {
-            let rotation = Symmetry.Rotation<2, Double>(angle: Radian(_unchecked: Double.pi / 5))
+            let rotation = Symmetry.Rotation<2, Double>(angle: Angle.Radian.Value(_unchecked: Double.pi / 5))
             let inverted = rotation.inverted
             let result = rotation.concatenating(inverted)
 
@@ -162,7 +162,7 @@
         func `Phase matches the rotation by its angle`() {
             for phase in Symmetry.Phase.allCases {
                 let byPhase = Symmetry.Rotation<2, Double>(phase: phase)
-                let byDegrees = Symmetry.Rotation<2, Double>(degrees: Degree(Double(phase.degrees)))
+                let byDegrees = Symmetry.Rotation<2, Double>(degrees: Angle.Degree.Value(Double(phase.degrees)))
                 for (row, column) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
                     #expect(abs(byPhase.matrix[row][column] - byDegrees.matrix[row][column]) < 1e-12)
                 }
@@ -171,8 +171,8 @@
 
         @Test
         func `Rotated by angle works`() {
-            let rotation = Symmetry.Rotation<2, Double>(angle: Radian<Double>.pi.sixth)
-            let rotated = rotation.rotated(by: Radian<Double>.pi.third)
+            let rotation = Symmetry.Rotation<2, Double>(angle: Angle.Radian.Value<Double>.pi.sixth)
+            let rotated = rotation.rotated(by: Angle.Radian.Value<Double>.pi.third)
 
             let bool = abs(rotated.angle.underlying - Double.pi / 2) < 1e-10
             #expect(bool == true)
@@ -181,7 +181,7 @@
         @Test
         func `Rotated by degrees works`() {
             let rotation = Symmetry.Rotation<2, Double>(angle: .pi.quarter)
-            let rotated = rotation.rotated(by: Degree(45))
+            let rotated = rotation.rotated(by: Angle.Degree.Value(45))
 
             let bool = abs(rotated.angle.underlying - Double.pi / 2) < 1e-10
             #expect(bool == true)

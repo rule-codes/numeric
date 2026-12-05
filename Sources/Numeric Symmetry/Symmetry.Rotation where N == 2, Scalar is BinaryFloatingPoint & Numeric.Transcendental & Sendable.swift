@@ -7,13 +7,13 @@
 
     extension Symmetry.Rotation where N == 2, Scalar: BinaryFloatingPoint & Numeric.Transcendental & Sendable {
 
-        public var angle: Radian<Scalar> {
-            get { Radian(_unchecked: Scalar._atan2(matrix[1][0], matrix[0][0])) }
+        public var angle: Angle.Radian.Value<Scalar> {
+            get { Angle.Radian.Value(_unchecked: Scalar._atan2(matrix[1][0], matrix[0][0])) }
             set { self = Self(angle: newValue) }
         }
 
         @inlinable
-        public init(angle: Radian<Scalar>) {
+        public init(angle: Angle.Radian.Value<Scalar>) {
             let c = angle.cos.value
             let s = angle.sin.value
             var m = InlineArray<2, InlineArray<2, Scalar>>(
@@ -27,17 +27,17 @@
         }
 
         @inlinable
-        public init(degrees: Degree<Scalar>) {
+        public init(degrees: Angle.Degree.Value<Scalar>) {
             self.init(angle: degrees.radians)
         }
 
         @inlinable
-        public func rotated(by angle: Radian<Scalar>) -> Self {
+        public func rotated(by angle: Angle.Radian.Value<Scalar>) -> Self {
             concatenating(Self(angle: angle))
         }
 
         @inlinable
-        public func rotated(by degrees: Degree<Scalar>) -> Self {
+        public func rotated(by degrees: Angle.Degree.Value<Scalar>) -> Self {
             rotated(by: degrees.radians)
         }
 
