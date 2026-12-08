@@ -1,8 +1,0 @@
-description: "Compensated (error-free) floating-point arithmetic, rounding-mode integer division, and libm transcendentals for Swift."
-topics:
-  - primitives
-  - numeric
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
