@@ -41,7 +41,6 @@
             rotated(by: degrees.radians)
         }
 
-        /// The rotation by a whole number of quarter turns, counterclockwise, with exact entries 0, 1 and −1.
         @inlinable
         public init(phase: Symmetry.Phase) {
             switch phase {

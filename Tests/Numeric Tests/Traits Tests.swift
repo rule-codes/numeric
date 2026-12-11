@@ -4,8 +4,6 @@ import Testing
 enum `Traits Tests` {}
 
 extension `Traits Tests` {
-    /// The traits `Complex` and `Finite` only add declarations: a module that imports only `Numeric`
-    /// resolves plain floating-point arithmetic the same with every trait on as with none.
     @Suite
     struct `Traits do not change what a dependent sees` {
         static func weight<Scalar: BinaryFloatingPoint>(_ x: Scalar, _ derivative: Scalar) -> [Scalar] {
