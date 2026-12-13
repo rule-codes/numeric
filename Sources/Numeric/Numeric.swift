@@ -30,7 +30,7 @@ extension Numeric {
 extension Numeric {
 
     @available(*, deprecated, message: "use Quantizable of module Quantizer")
-    public typealias Quantized = Quantizer::Quantized
+    public typealias Quantized = Quantizer::Quantizable
 }
 
 extension Numeric {
