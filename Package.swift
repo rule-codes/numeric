@@ -53,26 +53,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Numeric Finite Integration Tests",
-            dependencies: [
-                .target(name: "Numeric"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Numeric Finite Integration Tests"
-        ),
-        .testTarget(
-            name: "Numeric Complex Integration Tests",
-            dependencies: [
-                .target(name: "Numeric"),
-                .product(name: "Complex", package: "complex"),
-            ],
-            path: "Tests/Numeric Complex Integration Tests"
-        ),
         .target(
             name: "Numeric",
             dependencies: [
@@ -105,6 +85,11 @@ let package = Package(
             dependencies: [
                 .target(name: "Numeric"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Complex", package: "complex"),
+                .product(name: "Finite", package: "finite"),
+                .product(name: "Index", package: "index"),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Tagged", package: "tagged"),
                 .product(name: "Tolerance", package: "tolerance"),
             ],
             path: "Tests/Numeric Tests"

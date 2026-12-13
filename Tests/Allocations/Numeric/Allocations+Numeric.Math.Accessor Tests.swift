@@ -208,14 +208,6 @@
         }
 
         @Test
-        func `Numeric Math Accessor logGamma by hand`() {
-            Self.record("Numeric.Math.Accessor.logGamma(_:)", expected: 0) {
-                Benchmark.consume(Double.math.logGamma(Self.double))
-                Benchmark.consume(Float.math.logGamma(Self.float))
-            }
-        }
-
-        @Test
         func `Numeric Math Accessor pow by hand`() {
             Self.record("Numeric.Math.Accessor.pow(_:_:)", expected: 0) {
                 Benchmark.consume(Double.math.pow(Self.double, 2.5))

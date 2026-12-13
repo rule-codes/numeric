@@ -3,10 +3,11 @@
     import Numeric
     import Testing
 
-    @Suite
-    struct `Complex Numeric Relaxed Tests` {}
+    extension `Relaxed Tests` {
+        @Suite struct `Complex numbers use relaxed scalar arithmetic` {}
+    }
 
-    extension `Complex Numeric Relaxed Tests` {
+    extension `Relaxed Tests`.`Complex numbers use relaxed scalar arithmetic` {
 
         @Test
         func `double operations use relaxed scalar arithmetic`() {

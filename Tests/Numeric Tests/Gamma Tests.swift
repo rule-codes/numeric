@@ -3,7 +3,7 @@ import Testing
 @testable import Numeric
 
 @Suite
-struct Tests {
+struct `Gamma Tests` {
 
     @Test
     func `sign Gamma Double NaN returns plus without trapping`() {

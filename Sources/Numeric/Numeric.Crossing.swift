@@ -36,28 +36,4 @@ extension Numeric.Crossing {
         }
         return nil
     }
-
-    @available(
-        *,
-        deprecated,
-        message: "rewrite: first(after: $0, through: $1, steps: Cardinal(UInt(clamping: $2)), rounds: Cardinal(UInt(clamping: $3)), $4)"
-    )
-    @_disfavoredOverload
-    @inlinable
-    @inline(__always)
-    public static func first<Scalar: BinaryFloatingPoint>(
-        after start: Scalar,
-        through end: Scalar,
-        steps: Int,
-        rounds: Int,
-        _ value: (Scalar) -> Scalar
-    ) -> Scalar? {
-        first(
-            after: start,
-            through: end,
-            steps: Cardinal(UInt(clamping: steps)),
-            rounds: Cardinal(UInt(clamping: rounds)),
-            value
-        )
-    }
 }

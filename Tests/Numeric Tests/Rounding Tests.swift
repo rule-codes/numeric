@@ -3,7 +3,7 @@ import Testing
 @testable import Numeric
 
 @Suite
-struct `Correctly Rounded Tests` {
+struct `Rounding Tests` {
     static let references: [(Swift.String, UInt64, UInt64)] = [
         ("exp", 0xC080_7096_16EF_F928, 0x1080_6978_E449_7E19),
         ("exp", 0x4083_7202_5AEF_263E, 0x780A_548A_0D2C_37BF),

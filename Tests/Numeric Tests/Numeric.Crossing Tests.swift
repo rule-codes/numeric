@@ -29,11 +29,4 @@ import Testing
         #expect(Numeric.Crossing.first(after: 0.0, through: 1.0, steps: 0) { 0.3 - $0 } == nil)
         #expect(Numeric.Crossing.first(after: 0.0, through: 1.0, steps: 4, rounds: 0) { 0.3 - $0 } == 0.5)
     }
-
-    @available(*, deprecated)
-    @Test func `the Int forwarder clamps a negative count to zero`() {
-        let steps = 4
-        let rounds = -1
-        #expect(Numeric.Crossing.first(after: 0.0, through: 1.0, steps: steps, rounds: rounds) { 0.3 - $0 } == 0.5)
-    }
 }

@@ -8,8 +8,8 @@
     import Testing
 
     extension Allocations {
-        static let radians: Angle.Radian.Value<Double> = Tagged(_unchecked: 0.75)
-        static let degrees: Angle.Degree.Value<Double> = Tagged(_unchecked: 30)
+        static let radians: Angle.Radian.Value<Double> = 0.75
+        static let degrees: Angle.Degree.Value<Double> = 30
         static let rotation = Symmetry.Rotation<2, Double>(angle: Self.radians)
 
         @Test
