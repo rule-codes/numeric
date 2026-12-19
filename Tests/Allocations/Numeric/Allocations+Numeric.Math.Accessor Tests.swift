@@ -240,10 +240,10 @@
         }
 
         @Test
-        func `Numeric Math Accessor signGamma by hand`() {
-            Self.record("Numeric.Math.Accessor.signGamma(_:)", expected: 0) {
-                Benchmark.consume(Double.math.signGamma(-Self.double))
-                Benchmark.consume(Float.math.signGamma(-Self.float))
+        func `Numeric Math Accessor sign gamma by hand`() {
+            Self.record("Numeric.Math.Accessor.sign(gamma: _:)", expected: 0) {
+                Benchmark.consume(Double.math.sign(gamma: -Self.double))
+                Benchmark.consume(Float.math.sign(gamma: -Self.float))
             }
         }
 

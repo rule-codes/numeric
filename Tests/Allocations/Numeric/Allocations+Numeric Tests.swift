@@ -69,15 +69,15 @@
         }
 
         @Test
-        func `Numeric Relaxed multiplyAdd by hand`() {
-            Self.record("Numeric.Relaxed.multiplyAdd(_:_:_:)", expected: 0) {
+        func `Numeric Relaxed multiply add by hand`() {
+            Self.record("Numeric.Relaxed.multiply(_:_:add:)", expected: 0) {
                 Benchmark.consume(
-                    Numeric.Relaxed.multiplyAdd(Self.complexDouble, Self.complexDouble, Self.complexDouble)
+                    Numeric.Relaxed.multiply(Self.complexDouble, Self.complexDouble, add: Self.complexDouble)
                 )
                 Benchmark.consume(
-                    Numeric.Relaxed.multiplyAdd(Self.complexFloat, Self.complexFloat, Self.complexFloat)
+                    Numeric.Relaxed.multiply(Self.complexFloat, Self.complexFloat, add: Self.complexFloat)
                 )
-                Benchmark.consume(Numeric.Relaxed.multiplyAdd(1.5, 2.5, 3.5))
+                Benchmark.consume(Numeric.Relaxed.multiply(1.5, 2.5, add: 3.5))
             }
         }
 

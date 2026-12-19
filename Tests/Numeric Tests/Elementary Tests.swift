@@ -161,30 +161,30 @@ struct `Elementary Tests` {
         @Test
         func `sign Gamma Positive`() {
 
-            #expect(Double.math.signGamma(1.0) == .plus)
-            #expect(Double.math.signGamma(2.5) == .plus)
-            #expect(Double.math.signGamma(0.5) == .plus)
-            #expect(Double.math.signGamma(100.0) == .plus)
+            #expect(Double.math.sign(gamma: 1.0) == .plus)
+            #expect(Double.math.sign(gamma: 2.5) == .plus)
+            #expect(Double.math.sign(gamma: 0.5) == .plus)
+            #expect(Double.math.sign(gamma: 100.0) == .plus)
         }
 
         @Test
         func `sign Gamma Negative Integers`() {
 
-            #expect(Double.math.signGamma(-1.0) == .plus)
-            #expect(Double.math.signGamma(-2.0) == .plus)
-            #expect(Double.math.signGamma(-3.0) == .plus)
+            #expect(Double.math.sign(gamma: -1.0) == .plus)
+            #expect(Double.math.sign(gamma: -2.0) == .plus)
+            #expect(Double.math.sign(gamma: -3.0) == .plus)
         }
 
         @Test
         func `sign Gamma Negative Non Integers`() {
 
-            #expect(Double.math.signGamma(-0.5) == .minus)
+            #expect(Double.math.sign(gamma: -0.5) == .minus)
 
-            #expect(Double.math.signGamma(-1.5) == .plus)
+            #expect(Double.math.sign(gamma: -1.5) == .plus)
 
-            #expect(Double.math.signGamma(-2.5) == .minus)
+            #expect(Double.math.sign(gamma: -2.5) == .minus)
 
-            #expect(Double.math.signGamma(-3.5) == .plus)
+            #expect(Double.math.sign(gamma: -3.5) == .plus)
         }
 
         @Test
@@ -195,7 +195,7 @@ struct `Elementary Tests` {
             let gamma = Double.math.tgamma(x)
             #expect(try Tolerance(absolute: 1e-10).contains(Double.math.exp(logG), gamma.magnitude))
 
-            #expect(Double.math.signGamma(x) == (gamma >= 0 ? .plus : .minus))
+            #expect(Double.math.sign(gamma: x) == (gamma >= 0 ? .plus : .minus))
         }
     #endif
 }

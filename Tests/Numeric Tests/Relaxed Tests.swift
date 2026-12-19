@@ -82,7 +82,7 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Unit tests
 
         let unfused = a * b + c
         let fused = c.addingProduct(a, b)
-        let relaxed = Numeric::Numeric.Relaxed.multiplyAdd(a, b, c)
+        let relaxed = Numeric::Numeric.Relaxed.multiply(a, b, add: c)
 
         #expect(relaxed == unfused || relaxed == fused)
     }
@@ -95,7 +95,7 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Unit tests
 
         let unfused = a * b + c
         let fused = c.addingProduct(a, b)
-        let relaxed = Numeric::Numeric.Relaxed.multiplyAdd(a, b, c)
+        let relaxed = Numeric::Numeric.Relaxed.multiply(a, b, add: c)
 
         #expect(relaxed == unfused || relaxed == fused)
     }
@@ -130,7 +130,7 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Integratio
 
         let strict = values.reduce(0.0) { $0 + $1 * $1 }
         let relaxed = values.reduce(0.0) {
-            Numeric::Numeric.Relaxed.multiplyAdd($1, $1, $0)
+            Numeric::Numeric.Relaxed.multiply($1, $1, add: $0)
         }
 
         let bound = max(strict, relaxed).ulp * Double(values.count) * 2

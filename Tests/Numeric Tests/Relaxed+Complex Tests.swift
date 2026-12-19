@@ -23,7 +23,7 @@
             #expect(product.real.value == 23)
             #expect(product.imaginary.value == 2)
 
-            let multiplyAdd = Numeric.Relaxed.multiplyAdd(a, b, c)
+            let multiplyAdd = Numeric.Relaxed.multiply(a, b, add: c)
             #expect(multiplyAdd.real.value == 24)
             #expect(multiplyAdd.imaginary.value == 3)
 
@@ -50,7 +50,7 @@
             #expect(product.real.value == 3.5)
             #expect(product.imaginary.value == 12)
 
-            let multiplyAdd = Numeric.Relaxed.multiplyAdd(a, b, c)
+            let multiplyAdd = Numeric.Relaxed.multiply(a, b, add: c)
             #expect(multiplyAdd.real.value == 4)
             #expect(multiplyAdd.imaginary.value == 11)
 
