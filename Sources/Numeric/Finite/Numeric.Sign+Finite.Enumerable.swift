@@ -21,11 +21,11 @@
 
         @inlinable
         public init(_unchecked: Void, ordinal: Ordinal) {
+            precondition(ordinal.rawValue < 3)
             switch ordinal.rawValue {
             case 0: self = .positive
             case 1: self = .negative
-            case 2: self = .zero
-            default: preconditionFailure("Numeric.Sign ordinal is always in 0...2")
+            default: self = .zero
             }
         }
     }

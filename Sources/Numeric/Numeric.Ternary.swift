@@ -41,7 +41,11 @@ extension Numeric.Ternary {
         _ lhs: Numeric.Ternary,
         _ rhs: Numeric.Ternary
     ) -> Numeric.Ternary {
-        Numeric.Ternary(rawValue: lhs.rawValue * rhs.rawValue) ?? .zero
+        switch lhs.rawValue * rhs.rawValue {
+        case 1: .positive
+        case -1: .negative
+        default: .zero
+        }
     }
 
     @inlinable

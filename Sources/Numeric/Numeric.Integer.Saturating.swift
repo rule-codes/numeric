@@ -23,3 +23,6 @@ extension Numeric.Integer.Saturating {
     @inlinable public func multiply(by other: T) -> T { Multiplication.saturating(value, other) }
     @inlinable public func negate() -> T where T: SignedInteger { Subtraction.saturating(0, value) }
 }
+
+extension Numeric.Integer.Saturating: Swift.Equatable where T: Swift.Equatable {}
+extension Numeric.Integer.Saturating: Swift.Hashable where T: Swift.Hashable {}
