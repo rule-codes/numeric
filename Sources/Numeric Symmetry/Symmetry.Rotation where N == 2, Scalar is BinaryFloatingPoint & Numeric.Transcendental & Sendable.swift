@@ -40,15 +40,5 @@
         public func rotated(by degrees: Angle.Degree.Value<Scalar>) -> Self {
             rotated(by: degrees.radians)
         }
-
-        @inlinable
-        public init(phase: Symmetry.Phase) {
-            switch phase {
-            case .zero: self.init(cos: 1, sin: 0)
-            case .quarter: self.init(cos: 0, sin: 1)
-            case .half: self.init(cos: -1, sin: 0)
-            case .threeQuarter: self.init(cos: 0, sin: -1)
-            }
-        }
     }
 #endif

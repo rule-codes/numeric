@@ -26,13 +26,6 @@
         }
 
         @Test
-        func `Symmetry Rotation init phase by hand`() {
-            Self.record("Symmetry.Rotation.init(phase:)", expected: 0) {
-                Benchmark.consume(Symmetry.Rotation<2, Double>(phase: .quarter))
-            }
-        }
-
-        @Test
         func `Symmetry Rotation rotated by hand`() {
             Self.record("Symmetry.Rotation.rotated(by:)", expected: 0) {
                 Benchmark.consume(Self.rotation.rotated(by: Self.radians))

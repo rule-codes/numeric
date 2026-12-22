@@ -137,31 +137,31 @@
 
         @Test
         func `Quarter turn is 90 degrees`() {
-            let quarter = Symmetry.Rotation<2, Double>(phase: .quarter)
+            let quarter = Symmetry.Rotation<2, Double>(.quarter)
             #expect(quarter.angle.underlying == Double.pi / 2)
         }
 
         @Test
         func `Half turn is 180 degrees`() {
-            let half = Symmetry.Rotation<2, Double>(phase: .half)
+            let half = Symmetry.Rotation<2, Double>(.half)
             #expect(half.angle.underlying == Double.pi)
         }
 
         @Test
         func `Three quarter turn is -90 degrees`() {
-            let threeQuarter = Symmetry.Rotation<2, Double>(phase: .threeQuarter)
+            let threeQuarter = Symmetry.Rotation<2, Double>(.threeQuarter)
             #expect(threeQuarter.angle.underlying == -Double.pi / 2)
         }
 
         @Test
         func `Phase zero is the identity`() {
-            #expect(Symmetry.Rotation<2, Double>(phase: .zero) == .identity)
+            #expect(Symmetry.Rotation<2, Double>(.zero) == .identity)
         }
 
         @Test
         func `Phase matches the rotation by its angle`() {
             for phase in Symmetry.Phase.allCases {
-                let byPhase = Symmetry.Rotation<2, Double>(phase: phase)
+                let byPhase = Symmetry.Rotation<2, Double>(phase)
                 let byDegrees = Symmetry.Rotation<2, Double>(degrees: Angle.Degree.Value(Double(phase.degrees)))
                 for (row, column) in [(0, 0), (0, 1), (1, 0), (1, 1)] {
                     #expect(abs(byPhase.matrix[row][column] - byDegrees.matrix[row][column]) < 1e-12)
