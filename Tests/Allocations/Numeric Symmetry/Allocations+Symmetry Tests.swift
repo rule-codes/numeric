@@ -2,7 +2,6 @@
     import Angle
     import Benchmark
     import Numeric_Symmetry
-    import Scale
     import Symmetry
     import Tagged
     import Testing
@@ -45,20 +44,6 @@
         func `Symmetry Rotation angle by hand`() {
             Self.record("Symmetry.Rotation.angle", expected: 0) {
                 Benchmark.consume(Self.rotation.angle)
-            }
-        }
-
-        @Test
-        func `Symmetry Shear horizontal by hand`() {
-            Self.record("Symmetry.Shear.horizontal(_:)", expected: 0) {
-                Benchmark.consume(Symmetry.Shear<2, Double>.horizontal(Scale(0.5)))
-            }
-        }
-
-        @Test
-        func `Symmetry Shear vertical by hand`() {
-            Self.record("Symmetry.Shear.vertical(_:)", expected: 0) {
-                Benchmark.consume(Symmetry.Shear<2, Double>.vertical(Scale(0.5)))
             }
         }
     }

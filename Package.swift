@@ -18,7 +18,7 @@ let package = Package(
     traits: [
         .trait(name: "Finite", description: "Numeric Finite integration"),
         .trait(name: "Complex", description: "Complex Numeric Relaxed integration"),
-        .trait(name: "Symmetry", description: "Numeric Symmetry: two-dimensional rotations by angle and shears by scale"),
+        .trait(name: "Symmetry", description: "Numeric Symmetry: two-dimensional rotations by angle"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/symmetry", branch: "main"),
@@ -28,7 +28,6 @@ let package = Package(
             traits: [.trait(name: "Symmetry", condition: .when(traits: ["Symmetry"]))]
         ),
         .package(url: "https://github.com/rule-codes/angle", branch: "main"),
-        .package(url: "https://github.com/rule-codes/scale", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
@@ -101,7 +100,6 @@ let package = Package(
                 .product(name: "Symmetry", package: "symmetry", condition: .when(traits: ["Symmetry"])),
                 .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Symmetry"])),
                 .product(name: "Angle", package: "angle", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Scale", package: "scale", condition: .when(traits: ["Symmetry"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Symmetry"])),
             ]
         ),
@@ -113,7 +111,6 @@ let package = Package(
                 .product(name: "Symmetry", package: "symmetry", condition: .when(traits: ["Symmetry"])),
                 .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Symmetry"])),
                 .product(name: "Angle", package: "angle", condition: .when(traits: ["Symmetry"])),
-                .product(name: "Scale", package: "scale", condition: .when(traits: ["Symmetry"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Symmetry"])),
             ]
         ),
