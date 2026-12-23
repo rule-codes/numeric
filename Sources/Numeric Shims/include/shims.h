@@ -7,6 +7,11 @@ extern "C" {
 
 #define SHIM_INLINE static inline __attribute__((__always_inline__))
 
+// Where long double is the 80-bit format that Swift names Float80.
+#if !defined(_WIN32) && !defined(__ANDROID__) && (defined(__i386__) || defined(__x86_64__))
+#define SHIM_HAS_LONG_DOUBLE 1
+#endif
+
 SHIM_INLINE float shim_expf(float x) {
     return __builtin_expf(x);
 }
@@ -230,7 +235,7 @@ SHIM_INLINE double shim_lgamma(double x) {
     return __builtin_lgamma(x);
 }
 
-#if !defined(_WIN32) && (defined(__i386__) || defined(__x86_64__))
+#if defined(SHIM_HAS_LONG_DOUBLE)
 
 SHIM_INLINE long double shim_expl(long double x) {
     return __builtin_expl(x);
@@ -340,6 +345,10 @@ SHIM_INLINE long double shim_tgammal(long double x) {
     return __builtin_tgammal(x);
 }
 
+SHIM_INLINE long double shim_lgammal(long double x) {
+    return __builtin_lgammal(x);
+}
+
 #endif
 
 #define SHIM_RELAX_FP _Pragma("clang fp reassociate(on) contract(fast)")
@@ -364,7 +373,7 @@ SHIM_INLINE double shim_relaxed_mul(double a, double b) {
     return a * b;
 }
 
-#if !defined(_WIN32) && (defined(__i386__) || defined(__x86_64__))
+#if defined(SHIM_HAS_LONG_DOUBLE)
 
 SHIM_INLINE long double shim_relaxed_addl(long double a, long double b) {
     SHIM_RELAX_FP
@@ -380,6 +389,7 @@ SHIM_INLINE long double shim_relaxed_mull(long double a, long double b) {
 
 #undef SHIM_RELAX_FP
 
+#undef SHIM_HAS_LONG_DOUBLE
 #undef SHIM_INLINE
 
 #ifdef __cplusplus

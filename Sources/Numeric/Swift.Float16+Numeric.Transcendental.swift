@@ -1,4 +1,4 @@
-#if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || ((os(macOS) || targetEnvironment(macCatalyst)) && arch(arm64))
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     public import Exponential
     public import Trigonometry
 
@@ -45,9 +45,7 @@
 
         @inlinable public static func _log10(_ x: Float16) -> Float16 { Numeric.Math.log10(x) }
 
-        @inlinable public static func _pow(_ x: Float16, _ y: Float16) -> Float16 {
-            Numeric.Math.pow(x, y)
-        }
+        @inlinable public static func _pow(_ x: Float16, _ y: Float16) -> Float16 { Numeric.Math.pow(x, y) }
 
         @inlinable public static func _sqrt(_ x: Float16) -> Float16 { Numeric.Math.sqrt(x) }
 
@@ -57,9 +55,7 @@
             Numeric.Math.hypot(x, y)
         }
     }
-#endif
 
-#if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || ((os(macOS) || targetEnvironment(macCatalyst)) && arch(arm64))
     extension Swift::Float16 {
 
         @inlinable

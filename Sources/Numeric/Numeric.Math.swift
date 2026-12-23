@@ -233,106 +233,204 @@ extension Numeric.Math {
     internal static func lgamma(_ x: Double) -> Double { shim_lgamma(x) }
 }
 
-#if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || ((os(macOS) || targetEnvironment(macCatalyst)) && arch(arm64))
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     extension Numeric.Math {
         @usableFromInline
-        internal static func exp(_ x: Float16) -> Float16 { Float16(exp(Float(x))) }
+        internal static func exp(_ x: Float16) -> Float16 { Float16(exp(Double(x))) }
 
         @usableFromInline
-        internal static func expm1(_ x: Float16) -> Float16 { Float16(shim_expm1f(Float(x))) }
+        internal static func expm1(_ x: Float16) -> Float16 { Float16(expm1(Double(x))) }
 
         @usableFromInline
-        internal static func log(_ x: Float16) -> Float16 { Float16(log(Float(x))) }
+        internal static func log(_ x: Float16) -> Float16 { Float16(log(Double(x))) }
 
         @usableFromInline
-        internal static func log1p(_ x: Float16) -> Float16 { Float16(shim_log1pf(Float(x))) }
+        internal static func log1p(_ x: Float16) -> Float16 { Float16(log1p(Double(x))) }
 
         @usableFromInline
-        internal static func log2(_ x: Float16) -> Float16 { Float16(shim_log2f(Float(x))) }
+        internal static func log2(_ x: Float16) -> Float16 { Float16(log2(Double(x))) }
 
         @usableFromInline
-        internal static func log10(_ x: Float16) -> Float16 { Float16(shim_log10f(Float(x))) }
+        internal static func log10(_ x: Float16) -> Float16 { Float16(log10(Double(x))) }
 
         @usableFromInline
-        internal static func sin(_ x: Float16) -> Float16 { Float16(sin(Float(x))) }
+        internal static func sin(_ x: Float16) -> Float16 { Float16(sin(Double(x))) }
 
         @usableFromInline
-        internal static func cos(_ x: Float16) -> Float16 { Float16(cos(Float(x))) }
+        internal static func cos(_ x: Float16) -> Float16 { Float16(cos(Double(x))) }
 
         @usableFromInline
-        internal static func tan(_ x: Float16) -> Float16 { Float16(shim_tanf(Float(x))) }
+        internal static func tan(_ x: Float16) -> Float16 { Float16(tan(Double(x))) }
 
         @usableFromInline
-        internal static func asin(_ x: Float16) -> Float16 { Float16(shim_asinf(Float(x))) }
+        internal static func asin(_ x: Float16) -> Float16 { Float16(asin(Double(x))) }
 
         @usableFromInline
-        internal static func acos(_ x: Float16) -> Float16 { Float16(shim_acosf(Float(x))) }
+        internal static func acos(_ x: Float16) -> Float16 { Float16(acos(Double(x))) }
 
         @usableFromInline
-        internal static func atan(_ x: Float16) -> Float16 { Float16(shim_atanf(Float(x))) }
+        internal static func atan(_ x: Float16) -> Float16 { Float16(atan(Double(x))) }
 
         @usableFromInline
-        internal static func atan2(_ y: Float16, _ x: Float16) -> Float16 {
-            Float16(shim_atan2f(Float(y), Float(x)))
-        }
+        internal static func sinh(_ x: Float16) -> Float16 { Float16(sinh(Double(x))) }
 
         @usableFromInline
-        internal static func sinh(_ x: Float16) -> Float16 { Float16(shim_sinhf(Float(x))) }
+        internal static func cosh(_ x: Float16) -> Float16 { Float16(cosh(Double(x))) }
 
         @usableFromInline
-        internal static func cosh(_ x: Float16) -> Float16 { Float16(shim_coshf(Float(x))) }
+        internal static func tanh(_ x: Float16) -> Float16 { Float16(tanh(Double(x))) }
 
         @usableFromInline
-        internal static func tanh(_ x: Float16) -> Float16 { Float16(shim_tanhf(Float(x))) }
+        internal static func asinh(_ x: Float16) -> Float16 { Float16(asinh(Double(x))) }
 
         @usableFromInline
-        internal static func asinh(_ x: Float16) -> Float16 { Float16(shim_asinhf(Float(x))) }
+        internal static func acosh(_ x: Float16) -> Float16 { Float16(acosh(Double(x))) }
 
         @usableFromInline
-        internal static func acosh(_ x: Float16) -> Float16 { Float16(shim_acoshf(Float(x))) }
+        internal static func atanh(_ x: Float16) -> Float16 { Float16(atanh(Double(x))) }
 
         @usableFromInline
-        internal static func atanh(_ x: Float16) -> Float16 { Float16(shim_atanhf(Float(x))) }
+        internal static func cbrt(_ x: Float16) -> Float16 { Float16(cbrt(Double(x))) }
 
         @usableFromInline
-        internal static func pow(_ x: Float16, _ y: Float16) -> Float16 {
-            Float16(shim_powf(Float(x), Float(y)))
-        }
+        internal static func exp2(_ x: Float16) -> Float16 { Float16(exp2(Double(x))) }
+
+        @usableFromInline
+        internal static func erf(_ x: Float16) -> Float16 { Float16(erf(Double(x))) }
+
+        @usableFromInline
+        internal static func erfc(_ x: Float16) -> Float16 { Float16(erfc(Double(x))) }
+
+        @usableFromInline
+        internal static func tgamma(_ x: Float16) -> Float16 { Float16(tgamma(Double(x))) }
+
+        @usableFromInline
+        internal static func lgamma(_ x: Float16) -> Float16 { Float16(lgamma(Double(x))) }
 
         @usableFromInline
         internal static func sqrt(_ x: Float16) -> Float16 { x.squareRoot() }
 
         @usableFromInline
-        internal static func cbrt(_ x: Float16) -> Float16 { Float16(shim_cbrtf(Float(x))) }
+        internal static func atan2(_ y: Float16, _ x: Float16) -> Float16 {
+            Float16(atan2(Double(y), Double(x)))
+        }
 
         @usableFromInline
-        internal static func root(_ x: Float16, _ n: Int) -> Float16 {
-            guard x >= 0 || n % 2 != 0 else { return .nan }
-            if n == 3 { return Float16(shim_cbrtf(Float(x))) }
-            return Float16(
-                signOf: x,
-                magnitudeOf: Float16(shim_powf(Float(x.magnitude), 1 / Float(n)))
-            )
+        internal static func pow(_ x: Float16, _ y: Float16) -> Float16 {
+            Float16(pow(Double(x), Double(y)))
         }
 
         @usableFromInline
         internal static func hypot(_ x: Float16, _ y: Float16) -> Float16 {
-            Float16(shim_hypotf(Float(x), Float(y)))
+            Float16(hypot(Double(x), Double(y)))
         }
 
         @usableFromInline
-        internal static func exp2(_ x: Float16) -> Float16 { Float16(shim_exp2f(Float(x))) }
+        internal static func root(_ x: Float16, _ n: Int) -> Float16 {
+            Float16(root(Double(x), n))
+        }
+    }
+#endif
+
+#if !(os(Windows) || os(Android) || (hasFeature(Embedded) && !os(Linux) && !(os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)))) && (arch(i386) || arch(x86_64))
+    extension Numeric.Math {
+        @usableFromInline
+        internal static func exp(_ x: Float80) -> Float80 { shim_expl(x) }
 
         @usableFromInline
-        internal static func erf(_ x: Float16) -> Float16 { Float16(shim_erff(Float(x))) }
+        internal static func expm1(_ x: Float80) -> Float80 { shim_expm1l(x) }
 
         @usableFromInline
-        internal static func erfc(_ x: Float16) -> Float16 { Float16(shim_erfcf(Float(x))) }
+        internal static func log(_ x: Float80) -> Float80 { shim_logl(x) }
 
         @usableFromInline
-        internal static func tgamma(_ x: Float16) -> Float16 { Float16(shim_tgammaf(Float(x))) }
+        internal static func log1p(_ x: Float80) -> Float80 { shim_log1pl(x) }
 
         @usableFromInline
-        internal static func lgamma(_ x: Float16) -> Float16 { Float16(shim_lgammaf(Float(x))) }
+        internal static func log2(_ x: Float80) -> Float80 { shim_log2l(x) }
+
+        @usableFromInline
+        internal static func log10(_ x: Float80) -> Float80 { shim_log10l(x) }
+
+        @usableFromInline
+        internal static func sin(_ x: Float80) -> Float80 { shim_sinl(x) }
+
+        @usableFromInline
+        internal static func cos(_ x: Float80) -> Float80 { shim_cosl(x) }
+
+        @usableFromInline
+        internal static func tan(_ x: Float80) -> Float80 { shim_tanl(x) }
+
+        @usableFromInline
+        internal static func asin(_ x: Float80) -> Float80 { shim_asinl(x) }
+
+        @usableFromInline
+        internal static func acos(_ x: Float80) -> Float80 { shim_acosl(x) }
+
+        @usableFromInline
+        internal static func atan(_ x: Float80) -> Float80 { shim_atanl(x) }
+
+        @usableFromInline
+        internal static func sinh(_ x: Float80) -> Float80 { shim_sinhl(x) }
+
+        @usableFromInline
+        internal static func cosh(_ x: Float80) -> Float80 { shim_coshl(x) }
+
+        @usableFromInline
+        internal static func tanh(_ x: Float80) -> Float80 { shim_tanhl(x) }
+
+        @usableFromInline
+        internal static func asinh(_ x: Float80) -> Float80 { shim_asinhl(x) }
+
+        @usableFromInline
+        internal static func acosh(_ x: Float80) -> Float80 { shim_acoshl(x) }
+
+        @usableFromInline
+        internal static func atanh(_ x: Float80) -> Float80 { shim_atanhl(x) }
+
+        @usableFromInline
+        internal static func cbrt(_ x: Float80) -> Float80 { shim_cbrtl(x) }
+
+        @usableFromInline
+        internal static func exp2(_ x: Float80) -> Float80 { shim_exp2l(x) }
+
+        @usableFromInline
+        internal static func erf(_ x: Float80) -> Float80 { shim_erfl(x) }
+
+        @usableFromInline
+        internal static func erfc(_ x: Float80) -> Float80 { shim_erfcl(x) }
+
+        @usableFromInline
+        internal static func tgamma(_ x: Float80) -> Float80 { shim_tgammal(x) }
+
+        @usableFromInline
+        internal static func lgamma(_ x: Float80) -> Float80 { shim_lgammal(x) }
+
+        @usableFromInline
+        internal static func sqrt(_ x: Float80) -> Float80 { shim_sqrtl(x) }
+
+        @usableFromInline
+        internal static func atan2(_ y: Float80, _ x: Float80) -> Float80 {
+            shim_atan2l(y, x)
+        }
+
+        @usableFromInline
+        internal static func pow(_ x: Float80, _ y: Float80) -> Float80 {
+            shim_powl(x, y)
+        }
+
+        @usableFromInline
+        internal static func hypot(_ x: Float80, _ y: Float80) -> Float80 {
+            shim_hypotl(x, y)
+        }
+
+        @usableFromInline
+        internal static func root(_ x: Float80, _ n: Int) -> Float80 {
+            guard x >= 0 || n % 2 != 0 else { return .nan }
+
+            if n == 3 { return shim_cbrtl(x) }
+
+            return Float80(signOf: x, magnitudeOf: shim_powl(x.magnitude, 1 / Float80(n)))
+        }
     }
 #endif

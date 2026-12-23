@@ -1,4 +1,4 @@
-#if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || ((os(macOS) || targetEnvironment(macCatalyst)) && arch(arm64))
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     extension Numeric.Math.Accessor where T == Float16 {
 
         @inlinable
@@ -32,10 +32,10 @@
         public func cbrt(_ x: Float16) -> Float16 { Numeric.Math.cbrt(x) }
 
         @inlinable
-        public func root<Degree: BinaryInteger>(_ x: Float16, _ n: Degree) -> Float16 { Numeric.Math.root(x, Int(clamping: n)) }
+        public func hypot(_ x: Float16, _ y: Float16) -> Float16 { Numeric.Math.hypot(x, y) }
 
         @inlinable
-        public func hypot(_ x: Float16, _ y: Float16) -> Float16 { Numeric.Math.hypot(x, y) }
+        public func root<Degree: BinaryInteger>(_ x: Float16, _ n: Degree) -> Float16 { Numeric.Math.root(x, Int(clamping: n)) }
 
         @inlinable
         public func sin(_ x: Float16) -> Float16 { Numeric.Math.sin(x) }
@@ -85,13 +85,16 @@
         @inlinable
         public func tgamma(_ x: Float16) -> Float16 { Numeric.Math.tgamma(x) }
 
-    }
-#endif
-
-#if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || ((os(macOS) || targetEnvironment(macCatalyst)) && arch(arm64))
-    extension Numeric.Math.Accessor where T == Float16 {
-
         @inlinable
         public func lgamma(_ x: Float16) -> Float16 { Numeric.Math.lgamma(x) }
+
+        @inlinable
+        public func sign(gamma x: Float16) -> FloatingPointSign {
+            if x.isNaN { return .plus }
+            if x >= 0 { return .plus }
+            let truncated = x.rounded(.towardZero)
+            if truncated == x { return .plus }
+            return truncated.truncatingRemainder(dividingBy: 2) == 0 ? .minus : .plus
+        }
     }
 #endif
