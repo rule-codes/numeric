@@ -53,6 +53,16 @@ extension Numeric {
 
         static func _hypot(_ x: Self, _ y: Self) -> Self
 
+        static func _erf(_ x: Self) -> Self
+
+        static func _erfc(_ x: Self) -> Self
+
+        static func _tgamma(_ x: Self) -> Self
+
+        static func _lgamma(_ x: Self) -> Self
+
+        static func _sign(gamma x: Self) -> FloatingPointSign
+
         static var math: Numeric.Math.Accessor<Self> { get }
     }
 }

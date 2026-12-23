@@ -2,6 +2,16 @@ public import Exponential
 public import Trigonometry
 
 extension Swift::Float: Numeric.Transcendental {
+    @inlinable public static func _erf(_ x: Float) -> Float { Numeric.Math.erf(x) }
+
+    @inlinable public static func _erfc(_ x: Float) -> Float { Numeric.Math.erfc(x) }
+
+    @inlinable public static func _tgamma(_ x: Float) -> Float { Numeric.Math.tgamma(x) }
+
+    @inlinable public static func _lgamma(_ x: Float) -> Float { Numeric.Math.lgamma(x) }
+
+    @inlinable public static func _sign(gamma x: Float) -> FloatingPointSign { math.sign(gamma: x) }
+
     @inlinable public static func _sin(_ x: Float) -> Float { Numeric.Math.sin(x) }
 
     @inlinable public static func _cos(_ x: Float) -> Float { Numeric.Math.cos(x) }

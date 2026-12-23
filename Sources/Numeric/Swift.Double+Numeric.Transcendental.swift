@@ -2,6 +2,16 @@ public import Exponential
 public import Trigonometry
 
 extension Swift::Double: Numeric.Transcendental {
+    @inlinable public static func _erf(_ x: Double) -> Double { Numeric.Math.erf(x) }
+
+    @inlinable public static func _erfc(_ x: Double) -> Double { Numeric.Math.erfc(x) }
+
+    @inlinable public static func _tgamma(_ x: Double) -> Double { Numeric.Math.tgamma(x) }
+
+    @inlinable public static func _lgamma(_ x: Double) -> Double { Numeric.Math.lgamma(x) }
+
+    @inlinable public static func _sign(gamma x: Double) -> FloatingPointSign { math.sign(gamma: x) }
+
     @inlinable public static func _sin(_ x: Double) -> Double { Numeric.Math.sin(x) }
 
     @inlinable public static func _cos(_ x: Double) -> Double { Numeric.Math.cos(x) }

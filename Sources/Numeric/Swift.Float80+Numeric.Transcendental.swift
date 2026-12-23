@@ -4,6 +4,16 @@
     import Numeric_Shims
 
     extension Swift::Float80: Numeric.Transcendental {
+        @inlinable public static func _erf(_ x: Float80) -> Float80 { Numeric.Math.erf(x) }
+
+        @inlinable public static func _erfc(_ x: Float80) -> Float80 { Numeric.Math.erfc(x) }
+
+        @inlinable public static func _tgamma(_ x: Float80) -> Float80 { Numeric.Math.tgamma(x) }
+
+        @inlinable public static func _lgamma(_ x: Float80) -> Float80 { Numeric.Math.lgamma(x) }
+
+        @inlinable public static func _sign(gamma x: Float80) -> FloatingPointSign { math.sign(gamma: x) }
+
         @inlinable public static func _sin(_ x: Float80) -> Float80 { Numeric.Math.sin(x) }
 
         @inlinable public static func _cos(_ x: Float80) -> Float80 { Numeric.Math.cos(x) }
