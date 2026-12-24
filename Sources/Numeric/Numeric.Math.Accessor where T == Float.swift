@@ -10,6 +10,9 @@ extension Numeric.Math.Accessor where T == Float {
     public func exp2(_ x: Float) -> Float { Numeric.Math.exp2(x) }
 
     @inlinable
+    public func exp10(_ x: Float) -> Float { Numeric.Math.exp10(x) }
+
+    @inlinable
     public func log(_ x: Float) -> Float { Numeric.Math.log(x) }
 
     @inlinable

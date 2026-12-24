@@ -1,3 +1,5 @@
+public import Numeric_Shims
+
 extension Numeric {
 
     public enum Relaxed {}
@@ -7,17 +9,17 @@ extension Numeric.Relaxed {
 
     @inlinable
     public static func sum(_ a: Double, _ b: Double) -> Double {
-        a + b
+        shim_relaxed_add(a, b)
     }
 
     @inlinable
     public static func product(_ a: Double, _ b: Double) -> Double {
-        a * b
+        shim_relaxed_mul(a, b)
     }
 
     @inlinable
     public static func multiply(_ a: Double, _ b: Double, add c: Double) -> Double {
-        c + a * b
+        sum(c, product(a, b))
     }
 }
 
@@ -25,19 +27,67 @@ extension Numeric.Relaxed {
 
     @inlinable
     public static func sum(_ a: Float, _ b: Float) -> Float {
-        a + b
+        shim_relaxed_addf(a, b)
     }
 
     @inlinable
     public static func product(_ a: Float, _ b: Float) -> Float {
-        a * b
+        shim_relaxed_mulf(a, b)
     }
 
     @inlinable
     public static func multiply(_ a: Float, _ b: Float, add c: Float) -> Float {
-        c + a * b
+        sum(c, product(a, b))
     }
 }
+
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
+    extension Numeric.Relaxed {
+
+        @inlinable
+        public static func sum(_ a: Float16, _ b: Float16) -> Float16 {
+            #if arch(wasm32)
+                a + b
+            #else
+                shim_relaxed_addf16(a, b)
+            #endif
+        }
+
+        @inlinable
+        public static func product(_ a: Float16, _ b: Float16) -> Float16 {
+            #if arch(wasm32)
+                a * b
+            #else
+                shim_relaxed_mulf16(a, b)
+            #endif
+        }
+
+        @inlinable
+        public static func multiply(_ a: Float16, _ b: Float16, add c: Float16) -> Float16 {
+            sum(c, product(a, b))
+        }
+    }
+#endif
+
+#if !(os(Windows) || os(Android) || (hasFeature(Embedded) && !os(Linux) && !(os(macOS) || os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)))) && (arch(i386) || arch(x86_64))
+    extension Numeric.Relaxed {
+
+        @inlinable
+        public static func sum(_ a: Float80, _ b: Float80) -> Float80 {
+            shim_relaxed_addl(a, b)
+        }
+
+        @inlinable
+        public static func product(_ a: Float80, _ b: Float80) -> Float80 {
+            shim_relaxed_mull(a, b)
+        }
+
+        @inlinable
+        public static func multiply(_ a: Float80, _ b: Float80, add c: Float80) -> Float80 {
+            sum(c, product(a, b))
+        }
+    }
+#endif
 
 #if Complex
     public import Complex

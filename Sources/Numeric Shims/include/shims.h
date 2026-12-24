@@ -111,6 +111,17 @@ SHIM_INLINE float shim_exp2f(float x) {
     return __builtin_exp2f(x);
 }
 
+#if defined(__APPLE__)
+SHIM_INLINE float shim_exp10f(float x) {
+    extern float __exp10f(float);
+    return __exp10f(x);
+}
+#else
+SHIM_INLINE float shim_exp10f(float x) {
+    return __builtin_powf(10, x);
+}
+#endif
+
 SHIM_INLINE float shim_erff(float x) {
     return __builtin_erff(x);
 }
@@ -123,9 +134,19 @@ SHIM_INLINE float shim_tgammaf(float x) {
     return __builtin_tgammaf(x);
 }
 
+// lgamma writes the sign of gamma to the C global signgam, which is a data race between threads. The functions with
+// the suffix _r give it to the caller; only the C library of Windows lacks them, and it has no signgam.
+#if defined(_WIN32)
 SHIM_INLINE float shim_lgammaf(float x) {
     return __builtin_lgammaf(x);
 }
+#else
+SHIM_INLINE float shim_lgammaf(float x) {
+    extern float lgammaf_r(float, int *);
+    int sign;
+    return lgammaf_r(x, &sign);
+}
+#endif
 
 SHIM_INLINE double shim_exp(double x) {
     return __builtin_exp(x);
@@ -219,6 +240,17 @@ SHIM_INLINE double shim_exp2(double x) {
     return __builtin_exp2(x);
 }
 
+#if defined(__APPLE__)
+SHIM_INLINE double shim_exp10(double x) {
+    extern double __exp10(double);
+    return __exp10(x);
+}
+#else
+SHIM_INLINE double shim_exp10(double x) {
+    return __builtin_pow(10, x);
+}
+#endif
+
 SHIM_INLINE double shim_erf(double x) {
     return __builtin_erf(x);
 }
@@ -231,9 +263,17 @@ SHIM_INLINE double shim_tgamma(double x) {
     return __builtin_tgamma(x);
 }
 
+#if defined(_WIN32)
 SHIM_INLINE double shim_lgamma(double x) {
     return __builtin_lgamma(x);
 }
+#else
+SHIM_INLINE double shim_lgamma(double x) {
+    extern double lgamma_r(double, int *);
+    int sign;
+    return lgamma_r(x, &sign);
+}
+#endif
 
 #if defined(SHIM_HAS_LONG_DOUBLE)
 
@@ -333,6 +373,10 @@ SHIM_INLINE long double shim_exp2l(long double x) {
     return __builtin_exp2l(x);
 }
 
+SHIM_INLINE long double shim_exp10l(long double x) {
+    return __builtin_powl(10, x);
+}
+
 SHIM_INLINE long double shim_erfl(long double x) {
     return __builtin_erfl(x);
 }
@@ -346,12 +390,28 @@ SHIM_INLINE long double shim_tgammal(long double x) {
 }
 
 SHIM_INLINE long double shim_lgammal(long double x) {
-    return __builtin_lgammal(x);
+    extern long double lgammal_r(long double, int *);
+    int sign;
+    return lgammal_r(x, &sign);
 }
 
 #endif
 
 #define SHIM_RELAX_FP _Pragma("clang fp reassociate(on) contract(fast)")
+
+#if !defined(__wasm__)
+
+SHIM_INLINE _Float16 shim_relaxed_addf16(_Float16 a, _Float16 b) {
+    SHIM_RELAX_FP
+    return a + b;
+}
+
+SHIM_INLINE _Float16 shim_relaxed_mulf16(_Float16 a, _Float16 b) {
+    SHIM_RELAX_FP
+    return a * b;
+}
+
+#endif
 
 SHIM_INLINE float shim_relaxed_addf(float a, float b) {
     SHIM_RELAX_FP

@@ -32,6 +32,14 @@
         }
 
         @Test
+        func `Numeric Math Accessor exp10 by hand`() {
+            Self.record("Numeric.Math.Accessor.exp10(_:)", expected: 0) {
+                Benchmark.consume(Double.math.exp10(Self.double))
+                Benchmark.consume(Float.math.exp10(Self.float))
+            }
+        }
+
+        @Test
         func `Numeric Math Accessor log by hand`() {
             Self.record("Numeric.Math.Accessor.log(_:)", expected: 0) {
                 Benchmark.consume(Double.math.log(Self.double))

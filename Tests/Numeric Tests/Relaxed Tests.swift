@@ -5,11 +5,11 @@ enum `Relaxed Tests` {}
 
 extension `Relaxed Tests` {
     @Suite
-    struct `Relaxed arithmetic uses Swift operations` {
+    struct `Relaxed arithmetic may change the order of operations and never one alone` {
     }
 }
 
-extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations` {
+extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations and never one alone` {
     @Suite struct `Unit tests` {}
 
     @Suite struct `Edge cases` {}
@@ -19,7 +19,7 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations` {
     @Suite(.serialized) struct `Performance tests` {}
 }
 
-extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Unit tests` {
+extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations and never one alone`.`Unit tests` {
     @Test
     func `sum equals standard addition`() {
         let a = 1.5
@@ -101,7 +101,7 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Unit tests
     }
 }
 
-extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Edge cases` {
+extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations and never one alone`.`Edge cases` {
     @Test
     func `infinity handling`() {
         #expect(Numeric::Numeric.Relaxed.sum(Double.infinity, 1.0) == Double.infinity)
@@ -123,7 +123,7 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Edge cases
     }
 }
 
-extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Integration tests` {
+extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations and never one alone`.`Integration tests` {
     @Test
     func `sum of squares pattern`() {
         let values: [Double] = [1.0, 2.0, 3.0, 4.0, 5.0]
@@ -158,4 +158,38 @@ extension `Relaxed Tests`.`Relaxed arithmetic uses Swift operations`.`Integratio
         let bound = max(strict, relaxed).ulp * Float(values.count)
         #expect(abs(strict - relaxed) <= bound)
     }
+}
+
+extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations and never one alone`.`Unit tests` {
+    #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
+        @Test
+        func `One operation with Float16 is the operation of Swift`() {
+            let a: Float16 = 1.1
+            let b: Float16 = 2.3
+            #expect(Numeric::Numeric.Relaxed.sum(a, b) == a + b)
+            #expect(Numeric::Numeric.Relaxed.product(a, b) == a * b)
+            let relaxed = Numeric::Numeric.Relaxed.multiply(a, b, add: 0.7)
+            #expect(relaxed == a * b + 0.7 || relaxed == (0.7 as Float16).addingProduct(a, b))
+        }
+    #endif
+
+    #if !(os(Windows) || os(Android)) && (arch(i386) || arch(x86_64))
+        @Test
+        func `One operation with Float80 is the operation of Swift`() {
+            let a: Float80 = 1.1
+            let b: Float80 = 2.3
+            #expect(Numeric::Numeric.Relaxed.sum(a, b) == a + b)
+            #expect(Numeric::Numeric.Relaxed.product(a, b) == a * b)
+            let relaxed = Numeric::Numeric.Relaxed.multiply(a, b, add: 0.7)
+            #expect(relaxed == a * b + 0.7 || relaxed == (0.7 as Float80).addingProduct(a, b))
+        }
+    #endif
+
+    #if !DEBUG && (arch(x86_64) || arch(arm64))
+        @Test
+        func `An optimized sum of many values takes them in another order than the strict sum`() {
+            let values: [Float] = (0..<4096).map { 1 / Float($0 + 1) }
+            #expect(values.reduce(0, Numeric::Numeric.Relaxed.sum) != values.reduce(0, +))
+        }
+    #endif
 }

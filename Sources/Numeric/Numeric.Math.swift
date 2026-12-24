@@ -125,6 +125,9 @@ extension Numeric.Math {
     internal static func exp2(_ x: Float) -> Float { shim_exp2f(x) }
 
     @usableFromInline
+    internal static func exp10(_ x: Float) -> Float { shim_exp10f(x) }
+
+    @usableFromInline
     internal static func erf(_ x: Float) -> Float { shim_erff(x) }
 
     @usableFromInline
@@ -221,6 +224,9 @@ extension Numeric.Math {
     internal static func exp2(_ x: Double) -> Double { shim_exp2(x) }
 
     @usableFromInline
+    internal static func exp10(_ x: Double) -> Double { shim_exp10(x) }
+
+    @usableFromInline
     internal static func erf(_ x: Double) -> Double { shim_erf(x) }
 
     @usableFromInline
@@ -294,6 +300,9 @@ extension Numeric.Math {
 
         @usableFromInline
         internal static func exp2(_ x: Float16) -> Float16 { Float16(exp2(Double(x))) }
+
+        @usableFromInline
+        internal static func exp10(_ x: Float16) -> Float16 { Float16(exp10(Double(x))) }
 
         @usableFromInline
         internal static func erf(_ x: Float16) -> Float16 { Float16(erf(Double(x))) }
@@ -393,6 +402,9 @@ extension Numeric.Math {
 
         @usableFromInline
         internal static func exp2(_ x: Float80) -> Float80 { shim_exp2l(x) }
+
+        @usableFromInline
+        internal static func exp10(_ x: Float80) -> Float80 { shim_exp10l(x) }
 
         @usableFromInline
         internal static func erf(_ x: Float80) -> Float80 { shim_erfl(x) }

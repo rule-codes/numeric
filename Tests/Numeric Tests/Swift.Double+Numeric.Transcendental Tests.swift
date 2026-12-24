@@ -24,6 +24,7 @@ struct `Swift.Double+Numeric.Transcendental Tests` {
         expect(math.exp(0.5), 1.6487212707001282)
         expect(math.expm1(0.5), 0.6487212707001282)
         expect(math.exp2(0.5), 1.4142135623730951)
+        expect(math.exp10(0.5), 3.1622776601683795)
         expect(math.log(0.5), -0.6931471805599453)
         expect(math.log1p(0.5), 0.4054651081081644)
         expect(math.log2(0.5), -1.0)

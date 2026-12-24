@@ -73,6 +73,7 @@
             #expect(every.allSatisfy { nearest(math.exp($0), double.exp(Double($0))) })
             #expect(every.allSatisfy { nearest(math.expm1($0), double.expm1(Double($0))) })
             #expect(every.allSatisfy { nearest(math.exp2($0), double.exp2(Double($0))) })
+            #expect(every.allSatisfy { nearest(math.exp10($0), double.exp10(Double($0))) })
             #expect(every.allSatisfy { nearest(math.log($0), double.log(Double($0))) })
             #expect(every.allSatisfy { nearest(math.log1p($0), double.log1p(Double($0))) })
             #expect(every.allSatisfy { nearest(math.log2($0), double.log2(Double($0))) })

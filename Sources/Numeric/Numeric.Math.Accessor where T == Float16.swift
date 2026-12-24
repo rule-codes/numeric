@@ -11,6 +11,9 @@
         public func exp2(_ x: Float16) -> Float16 { Numeric.Math.exp2(x) }
 
         @inlinable
+        public func exp10(_ x: Float16) -> Float16 { Numeric.Math.exp10(x) }
+
+        @inlinable
         public func log(_ x: Float16) -> Float16 { Numeric.Math.log(x) }
 
         @inlinable
