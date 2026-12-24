@@ -1,6 +1,6 @@
 # numeric
 
-Use this package when you need elementary functions on Float, Double, Float16 and Float80 without Foundation (reach them through Numeric.Math.Accessor<T>, as Double.math, or generically through Numeric.Transcendental), the smoothstep curve through the same accessor (Double.math.smoothstep(s)), integer arithmetic that reports overflow as nil...
+Use this package when you need elementary functions on Float, Double and Float16 without Foundation (reach them through Numeric.Math.Accessor<T>, as Double.math, or generically through Numeric.Transcendental), the smoothstep curve through the same accessor (Double.math.smoothstep(s)), integer arithmetic that reports overflow as nil...
 
 Class: atom.
 
@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/numeric", branch: "main")`
 - `.product(name: "Numeric", package: "numeric")`
-- `.product(name: "Numeric Symmetry", package: "numeric")`
+- `.product(name: "Numeric Symmetry", package: "numeric")`, which needs `traits: ["Symmetry"]` on the `.package` line
 
 ## Products
 
