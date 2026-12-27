@@ -173,6 +173,14 @@ extension `Optionator Tests`.`Unit tests` {
 extension `Optionator Tests`.`Edge Case` {
 
     @Test
+    func `the smallest value divided by minus one has no quotient and no remainder`() {
+        let smallest: Int8? = .min
+        #expect(smallest /? -1 == nil)
+        #expect(smallest %? -1 == nil)
+        #expect(smallest %? 10 == -8)
+    }
+
+    @Test
     func `addition returns nil on overflow`() {
         let a: Int? = Int.max
         let b: Int? = 1

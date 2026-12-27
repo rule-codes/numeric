@@ -165,6 +165,38 @@ struct `Rounding Tests` {
         ("cos", 0x4009_21FB_5444_2D18, 0xBFF0_0000_0000_0000),
         ("cos", 0x8000_0000_0000_0001, 0x3FF0_0000_0000_0000),
         ("cos", 0x41CD_CD65_0000_0000, 0x3FEA_CFF8_C736_4234),
+        ("sin", 0x4136_E360_0000_0000, 0x3FE0_5A19_F9BF_8B6C),
+        ("cos", 0x4136_E360_0000_0000, 0xBFEB_81B1_0301_DAB6),
+        ("sin", 0xC136_E360_0000_0000, 0xBFE0_5A19_F9BF_8B6C),
+        ("cos", 0xC136_E360_0000_0000, 0xBFEB_81B1_0301_DAB6),
+        ("sin", 0x7FEF_FFFF_FFFF_FFFF, 0x3F74_52FC_98B3_4E97),
+        ("cos", 0x7FEF_FFFF_FFFF_FFFF, 0xBFEF_FFE6_2ECF_AB75),
+        ("sin", 0xFFEF_FFFF_FFFF_FFFF, 0xBF74_52FC_98B3_4E97),
+        ("cos", 0xFFEF_FFFF_FFFF_FFFF, 0xBFEF_FFE6_2ECF_AB75),
+        ("sin", 0x7506_AC5B_262C_A1FF, 0x3FF0_0000_0000_0000),
+        ("cos", 0x7506_AC5B_262C_A1FF, 0xBC21_4AE7_2E6B_A22F),
+        ("sin", 0x7FE0_0000_0000_0000, 0x3FE2_0524_8CBD_B760),
+        ("cos", 0x7FE0_0000_0000_0000, 0xBFEA_719F_26C2_32BF),
+        ("sin", 0xC14F_2A74_DE4D_3C1A, 0xBFE6_C43D_0412_169E),
+        ("cos", 0xC14F_2A74_DE4D_3C1A, 0x3FE6_7CC7_5D81_9403),
+        ("sin", 0xC33A_6A3A_4418_B900, 0xBF83_A183_57E8_E40B),
+        ("cos", 0xC33A_6A3A_4418_B900, 0x3FEF_FF9F_A795_9525),
+        ("sin", 0x434D_23F0_8312_5F20, 0x3FE7_E88C_56A4_30E5),
+        ("cos", 0x434D_23F0_8312_5F20, 0xBFE5_44F9_9FB8_7DC2),
+        ("sin", 0x4525_D9DC_9F2A_6330, 0xBFC3_F9B9_1E44_A97E),
+        ("cos", 0x4525_D9DC_9F2A_6330, 0x3FEF_9BA1_528D_AF8F),
+        ("sin", 0x453E_8E25_D903_CE9E, 0xBFE7_2322_509E_36A9),
+        ("cos", 0x453E_8E25_D903_CE9E, 0x3FE6_1B18_1D31_7162),
+        ("sin", 0x4920_9995_0C2C_0146, 0x3FD2_3967_DE23_F1C2),
+        ("cos", 0x4920_9995_0C2C_0146, 0x3FEE_ACDB_5D25_AFE9),
+        ("sin", 0xC936_B0D5_4823_C417, 0xBFED_E189_E1E3_9237),
+        ("cos", 0xC936_B0D5_4823_C417, 0xBFD6_E6E8_803E_FBFC),
+        ("sin", 0x5F31_738F_7D1A_22DE, 0xBFC4_5255_C47F_A866),
+        ("cos", 0x5F31_738F_7D1A_22DE, 0x3FEF_9819_59E9_8833),
+        ("sin", 0xF120_F21D_DBA7_5929, 0xBF8B_9FBB_1970_E92A),
+        ("cos", 0xF120_F21D_DBA7_5929, 0x3FEF_FF41_387E_F8FA),
+        ("sin", 0x7E7F_28C1_0472_4C60, 0xBFE4_A15F_45F7_CEFA),
+        ("cos", 0x7E7F_28C1_0472_4C60, 0x3FE8_7644_06FC_43B0),
     ]
 
     static func value(_ name: Swift.String, _ x: Double) -> Double {
@@ -215,6 +247,8 @@ struct `Rounding Tests` {
         #expect(Double.math.log(0) == -.infinity)
         #expect(Double.math.log(-0.0) == -.infinity)
         #expect(Double.math.log(-1).isNaN)
+        #expect(Double.math.log(.leastNonzeroMagnitude) == -744.4400719213812)
+        #expect(Double.math.log(.leastNormalMagnitude.nextDown) == -708.3964185322641)
         #expect(Double.math.log(.infinity) == .infinity)
         #expect(Double.math.sin(-0.0).sign == .minus)
         #expect(Double.math.sin(0).sign == .plus)

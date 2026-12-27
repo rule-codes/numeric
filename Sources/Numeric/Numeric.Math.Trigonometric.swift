@@ -21,20 +21,15 @@ extension Numeric.Math.Trigonometric {
         if x == 0 { return wanted ? 1 : x }
         let reduced = reduce(x)
         let (sine, cosine) = both(reduced.angle)
-        let turn = (reduced.quadrant + (wanted ? 1 : 0)) & 3
-        let value: Numeric.Math.Pair
-        switch turn {
-        case 0: value = sine
-        case 1: value = cosine
-        case 2: value = -sine
-        default: value = -cosine
-        }
-        return value.high + value.low
+        let turn = reduced.quadrant &+ (wanted ? 1 : 0)
+        let value = turn & 1 == 0 ? sine : cosine
+        return turn & 2 == 0 ? value.high + value.low : -value.high - value.low
     }
 
     static func quick(_ x: Double, cosine wanted: Bool) -> Double? {
         guard x.magnitude < 1.5e6, x.magnitude > 0x1p-26 else { return nil }
-        let k = (x * (2 / Double.pi)).rounded(.toNearestOrEven)
+        let nearest = Numeric.Math.Nearest(x * (2 / Double.pi))
+        let k = nearest.value
         var r = Numeric.Math.Pair(x - k * quarter[0])
         if k != 0 {
             r += Numeric.Math.Pair.product(-k, quarter[1])
@@ -43,15 +38,15 @@ extension Numeric.Math.Trigonometric {
             r += -k * quarter[4]
         }
         let y = r.high
-        let index = Int((y.magnitude * 64).rounded(.toNearestOrEven))
+        let step = Numeric.Math.Nearest(y.magnitude * 64)
         let sign: Double = y < 0 ? -1 : 1
-        let z = Numeric.Math.Pair(y.magnitude, sign * r.low) + -Double(index) / 64
+        let z = Numeric.Math.Pair(y.magnitude, sign * r.low) + -step.value / 64
         let (h, l) = (z.high, z.low)
         let square = h * h
         let sineTail = h * square * (-1.0 / 6 + square * (1.0 / 120 + square * (-1.0 / 5040)))
         let cosineTail = square * (-0.5 + square * (1.0 / 24 + square * (-1.0 / 720 + square / 40320)))
-        let point = points[index]
-        let turn = (Int(k) & 3) + (wanted ? 1 : 0)
+        let point = points[step.integer & 63]
+        let turn = (nearest.integer & 3) + (wanted ? 1 : 0)
         let high: Double
         let low: Double
         let negative: Bool
@@ -74,130 +69,80 @@ extension Numeric.Math.Trigonometric {
 
     static func reduce(_ x: Double) -> Reduced {
         guard x.magnitude >= 1.5e6 else {
-            let k = (x * (2 / Double.pi)).rounded(.toNearestOrEven)
+            let nearest = Numeric.Math.Nearest(x * (2 / Double.pi))
+            let k = nearest.value
             var r = Numeric.Math.Pair(x - k * quarter[0])
-            for part in quarter[1...3] {
-                r += Numeric.Math.Pair.product(-k, part)
-            }
+            r += Numeric.Math.Pair.product(-k, quarter[1])
+            r += Numeric.Math.Pair.product(-k, quarter[2])
+            r += Numeric.Math.Pair.product(-k, quarter[3])
             r += -k * quarter[4]
-            return Reduced(quadrant: Int(k) & 3, angle: r)
+            return Reduced(quadrant: nearest.integer & 3, angle: r)
         }
-        let significand = UInt64(x.significandBitPattern) | (1 << 52)
-        let exponent = Int(x.exponent) - 52
-        let count = (exponent + 256) / 64 + 1
-        var product = [UInt64](repeating: 0, count: count + 1)
-        for (place, word) in twoOverPi.prefix(count).reversed().enumerated() {
-            let (high, low) = significand.multipliedFullWidth(by: word)
-            let (sum, carried) = product[place].addingReportingOverflow(low)
-            product[place] = sum
-            var carry = high &+ (carried ? 1 : 0)
-            var next = place + 1
-            while carry != 0 {
-                let (added, over) = product[next].addingReportingOverflow(carry)
-                product[next] = added
-                carry = over ? 1 : 0
-                next += 1
-            }
+        let significand = UInt128(x.significandBitPattern | (1 << 52))
+        let offset = (Int(truncatingIfNeeded: x.bitPattern >> 52) & 2047) + 13
+        var product = InlineArray<6, UInt64>(repeating: 0)
+        var carry: UInt64 = 0
+        for place in 0..<6 {
+            let full = significand &* UInt128(twoOverPi[offset / 64 + 5 - place]) &+ UInt128(carry)
+            product[place] = UInt64(truncatingIfNeeded: full)
+            carry = UInt64(truncatingIfNeeded: full >> 64)
         }
-        let shift = 64 * count - exponent
-        func bit(_ index: Int) -> UInt64 {
-            guard index >= 0, index / 64 < product.count else { return 0 }
-            return (product[index / 64] >> UInt64(index % 64)) & 1
+        let top = UInt128(product[5]) << 64 | UInt128(product[4])
+        let middle = UInt128(product[3]) << 64 | UInt128(product[2])
+        let bottom = UInt128(product[1]) << 64 | UInt128(product[0])
+        let shift = offset % 64
+        let whole = Int(truncatingIfNeeded: top >> (64 - shift)) & 3
+        var head = top << (64 + shift) | middle >> (64 - shift)
+        var rest = middle << (64 + shift) | bottom >> (64 - shift)
+        let negative = head >> 127 == 1
+        if negative {
+            head = ~head
+            rest = ~rest
         }
-        var quadrant = Int(bit(shift) | (bit(shift + 1) << 1))
-        var fraction = Swift.Array(product.prefix(shift / 64 + 1))
-        if shift % 64 != 0 {
-            fraction[shift / 64] &= (1 << UInt64(shift % 64)) - 1
-        } else {
-            fraction.removeLast()
-        }
-        var negative = false
-        if bit(shift - 1) == 1 {
-            quadrant = (quadrant + 1) & 3
-            negative = true
-            var borrow: UInt64 = 1
-            for place in fraction.indices {
-                let inverted = ~fraction[place]
-                let (sum, over) = inverted.addingReportingOverflow(borrow)
-                fraction[place] = sum
-                borrow = over ? 1 : 0
-            }
-            if shift % 64 != 0 {
-                fraction[shift / 64] &= (1 << UInt64(shift % 64)) - 1
-            }
-        }
-        var top = shift - 1
-        func set(_ index: Int) -> Bool {
-            (fraction[index / 64] >> UInt64(index % 64)) & 1 == 1
-        }
-        while top >= 0 && !set(top) {
-            top -= 1
-        }
-        guard top >= 0 else {
-            return Reduced(quadrant: x < 0 ? (-quadrant) & 3 : quadrant, angle: Numeric.Math.Pair(0))
-        }
-        var window: UInt128 = 0
-        for index in stride(from: top, to: top - 127, by: -1) {
-            window = (window << 1) | (index >= 0 && set(index) ? 1 : 0)
-        }
-        let high = Double(window)
-        let rest = Int128(bitPattern: window &- UInt128(high))
-        let scale = top + 1 - 127 - shift
-        var angle = Numeric.Math.Pair(
-            Double(sign: .plus, exponent: scale, significand: high),
-            Double(sign: .plus, exponent: scale, significand: Double(rest))
-        )
-        angle = Numeric.Math.Pair.ordered(angle.high, angle.low) * half
-        if negative { angle = -angle }
-        if x < 0 {
-            return Reduced(quadrant: (-quadrant) & 3, angle: -angle)
-        }
-        return Reduced(quadrant: quadrant, angle: angle)
+        let zeros = head.leadingZeroBitCount
+        let window = (head << zeros | rest >> (128 - zeros)) >> 1
+        let high = ((window &+ 1 << 73) >> 74) << 74
+        let low = Int128(truncatingIfNeeded: window &- high)
+        let scale = Double(sign: .plus, exponent: -127 - zeros, significand: 1)
+        let angle = Numeric.Math.Pair.ordered(Double(high) * scale, Double(low) * scale) * half
+        let quadrant = negative ? whole + 1 : whole
+        return x < 0
+            ? Reduced(quadrant: (4 - quadrant) & 3, angle: negative ? angle : -angle)
+            : Reduced(quadrant: quadrant & 3, angle: negative ? -angle : angle)
     }
 
     static func both(_ r: Numeric.Math.Pair) -> (sine: Numeric.Math.Pair, cosine: Numeric.Math.Pair) {
         let y = r.high
-        let index = Int((y.magnitude * 64).rounded(.toNearestOrEven))
+        let nearest = Numeric.Math.Nearest(y.magnitude * 64)
         let sign: Double = y < 0 ? -1 : 1
-        let z = Numeric.Math.Pair(y.magnitude, sign * r.low) + -Double(index) / 64
-        let h = z.high
-        var sineTail = 0.0
-        for (n, positive) in [(15, false), (13, true), (11, false), (9, true)] {
-            sineTail = (positive ? 1 : -1) / Double(factorial(n)) + h * h * sineTail
-        }
-        var cosineTail = 0.0
-        for (n, positive) in [(16, true), (14, false), (12, true), (10, false)] {
-            cosineTail = (positive ? 1 : -1) / Double(factorial(n)) + h * h * cosineTail
-        }
+        let z = Numeric.Math.Pair(y.magnitude, sign * r.low) + -nearest.value / 64
+        let h = z.high * z.high
+        let sineTail = 1 / 362_880.0 + h * (-1 / 39_916_800.0 + h * (1 / 6_227_020_800.0 + h * (-1 / 1_307_674_368_000.0)))
+        let cosineTail = -1 / 3_628_800.0 + h * (1 / 479_001_600.0 + h * (-1 / 87_178_291_200.0 + h * (1 / 20_922_789_888_000.0)))
         let square = z * z
-        var sineSeries = Numeric.Math.Pair(sineTail)
-        for (n, positive) in [(7, false), (5, true), (3, false)] {
-            sineSeries = (positive ? factorials[n] : -factorials[n]) + square * sineSeries
-        }
+        var sineSeries = -factorials[7] + square * Numeric.Math.Pair(sineTail)
+        sineSeries = factorials[5] + square * sineSeries
+        sineSeries = -factorials[3] + square * sineSeries
         let sineOfZ = z + (square * z) * sineSeries
-        var cosineSeries = Numeric.Math.Pair(cosineTail)
-        for (n, positive) in [(8, true), (6, false), (4, true), (2, false)] {
-            cosineSeries = (positive ? factorials[n] : -factorials[n]) + square * cosineSeries
-        }
+        var cosineSeries = factorials[8] + square * Numeric.Math.Pair(cosineTail)
+        cosineSeries = -factorials[6] + square * cosineSeries
+        cosineSeries = factorials[4] + square * cosineSeries
+        cosineSeries = -factorials[2] + square * cosineSeries
         let cosineOfZ = square * cosineSeries + 1
-        let point = points[index]
+        let point = points[nearest.integer & 63]
         let sine = point.sine * cosineOfZ + point.cosine * sineOfZ
         let cosine = point.cosine * cosineOfZ + -(point.sine * sineOfZ)
         return (Numeric.Math.Pair(sign * sine.high, sign * sine.low), cosine)
     }
 
-    static func factorial(_ n: Int) -> UInt64 {
-        (1...n).reduce(1) { $0 * UInt64($1) }
-    }
-
-    static let quarter: [Double] = [
+    static let quarter: InlineArray<5, Double> = [
         Double(bitPattern: 0x3FF9_21FB_5440_0000), Double(bitPattern: 0x3DD0_B461_1A60_0000), Double(bitPattern: 0x3BA3_198A_2E00_0000), Double(bitPattern: 0x397B_839A_2520_0000),
         Double(bitPattern: 0x3712_7044_533E_63A0),
     ]
 
     static let half = Numeric.Math.Pair(bits: 0x3FF9_21FB_5444_2D18, 0x3C91_A626_3314_5C07)
 
-    static let factorials: [Numeric.Math.Pair] = [
+    static let factorials: InlineArray<12, Numeric.Math.Pair> = [
         .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0x3FE0_0000_0000_0000, 0x0000_0000_0000_0000),
@@ -212,7 +157,7 @@ extension Numeric.Math.Trigonometric {
         .init(bits: 0x3E5A_E645_67F5_44E4, 0xBAFC_062E_06D1_F209),
     ]
 
-    static let points: [Numeric.Math.Trigonometric.Point] = [
+    static let points: InlineArray<64, Numeric.Math.Trigonometric.Point> = [
         .init(sine: .init(bits: 0x0000_0000_0000_0000, 0x0000_0000_0000_0000), cosine: .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000)),
         .init(sine: .init(bits: 0x3F8F_FFAA_AAEE_EED5, 0xBC02_AB63_9A9F_0776), cosine: .init(bits: 0x3FEF_FF00_0155_549F, 0x3C82_8A28_A03A_5EF3)),
         .init(sine: .init(bits: 0x3F9F_FEAA_AEEE_E86F, 0xBC3C_D406_FB22_4AE2), cosine: .init(bits: 0x3FEF_FC00_1555_27D3, 0xBC83_B544_92D8_9B5B)),
@@ -265,9 +210,23 @@ extension Numeric.Math.Trigonometric {
         .init(sine: .init(bits: 0x3FE6_2CF4_9921_AC79, 0xBC8E_DD98_55B6_241A), cosine: .init(bits: 0x3FE7_1204_6FA7_7678, 0x3C84_25B0_A502_9C81)),
         .init(sine: .init(bits: 0x3FE6_888A_4E13_4B2F, 0xBC86_B7D3_7644_D5E6), cosine: .init(bits: 0x3FE6_B898_FA9E_FB5D, 0x3C71_5AC7_86CC_F4B2)),
         .init(sine: .init(bits: 0x3FE6_E2B7_7C40_BDE1, 0xBC70_E729_857F_AD53), cosine: .init(bits: 0x3FE6_5DC1_FDEB_8CBA, 0xBC59_7C1B_4733_7C77)),
+        .init(sine: .init(bits: 0x3FE7_3B76_80DE_A578, 0xBC72_2483_06DC_12A2), cosine: .init(bits: 0x3FE6_0185_26F5_63DF, 0x3C84_6CA5_E0E4_32D0)),
+        .init(sine: .init(bits: 0x3FE7_92C1_D004_1D52, 0xBC8A_BF05_EEB3_54EB), cosine: .init(bits: 0x3FE5_A3E8_3982_4077, 0x3C84_28AA_2759_BE62)),
+        .init(sine: .init(bits: 0x3FE7_E893_F503_7959, 0x3C80_EEFB_AA65_0C4C), cosine: .init(bits: 0x3FE5_44F1_0F59_2CA5, 0xBC8E_7AE8_E6C7_A62F)),
+        .init(sine: .init(bits: 0x3FE8_3CE7_92C1_906E, 0xBC7F_3899_682B_4A7D), cosine: .init(bits: 0x3FE4_E4A5_97E4_E10E, 0x3C7C_CD99_2849_F6C8)),
+        .init(sine: .init(bits: 0x3FE8_8FB7_640B_8DA2, 0xBC84_9987_C11E_FAA3), cosine: .init(bits: 0x3FE4_830B_D7D4_CEB3, 0x3C8D_F77F_F20D_5448)),
+        .init(sine: .init(bits: 0x3FE8_E0FE_3BEB_42F8, 0x3C83_24C5_5DE9_ED0B), cosine: .init(bits: 0x3FE4_2029_E8BC_D474, 0x3C89_9570_5E2A_2526)),
+        .init(sine: .init(bits: 0x3FE9_30B7_05F9_F85A, 0xBC20_9AE6_0F41_3F40), cosine: .init(bits: 0x3FE3_BC05_F8B3_A656, 0x3C8D_AB71_24AA_8C6D)),
+        .init(sine: .init(bits: 0x3FE9_7EDC_C6B1_B193, 0x3C89_3523_CE2C_8213), cosine: .init(bits: 0x3FE3_56A6_49EF_EC9D, 0xBC35_00CA_F33E_B802)),
+        .init(sine: .init(bits: 0x3FE9_CB6A_9BBC_E64B, 0xBC74_F3E7_A32F_8D0C), cosine: .init(bits: 0x3FE2_F011_3264_20E4, 0x3C78_E30E_FE9E_96C2)),
+        .init(sine: .init(bits: 0x3FEA_165B_BC44_A6F1, 0xBC82_5D12_0E45_579A), cosine: .init(bits: 0x3FE2_884D_1B59_2F81, 0xBC80_99BB_E3A4_F76B)),
+        .init(sine: .init(bits: 0x3FEA_5FAB_793D_29C8, 0x3C87_482B_1E8E_6D85), cosine: .init(bits: 0x3FE2_1F60_8107_E37A, 0xBC80_A3F2_2AD6_3580)),
+        .init(sine: .init(bits: 0x3FEA_A755_3DB0_BB41, 0xBC7D_DB56_2CA1_48F2), cosine: .init(bits: 0x3FE1_B551_F231_2386, 0x3C8A_85CD_F158_67A6)),
     ]
 
-    static let twoOverPi: [UInt64] = [
+    static let twoOverPi: InlineArray<38, UInt64> = [
+        0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0,
         0xA2F9_836E_4E44_1529,
         0xFC27_57D1_F534_DDC0,
         0xDB62_9599_3C43_9041,

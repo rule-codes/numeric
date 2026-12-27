@@ -4,7 +4,8 @@ extension Numeric.Math.Accessor where T: FloatingPoint {
     public func smoothstep(_ share: T) -> T {
         guard !share.isNaN else { return share }
         let s = Swift.min(Swift.max(share, 0), 1)
-        return s * s * (3 - 2 * s)
+        let three: T = 3
+        return s * s * (three - (s + s))
     }
 
     @inlinable

@@ -125,6 +125,14 @@ struct `Elementary Tests` {
     }
 
     @Test
+    func `the third root is the cube root, to the last bit`() {
+        for x in 1...200 {
+            #expect(Double.math.root(Double(x), 3) == Double.math.cbrt(Double(x)))
+            #expect(Float.math.root(Float(x), 3) == Float.math.cbrt(Float(x)))
+        }
+    }
+
+    @Test
     func `root Float`() throws {
 
         let result: Float = Float.math.root(8.0, 3)
@@ -132,6 +140,11 @@ struct `Elementary Tests` {
 
         let negResult: Float = Float.math.root(-8.0, 3)
         #expect(try Tolerance(absolute: 1e-5).contains(negResult, -2.0))
+
+        #expect(try Tolerance(absolute: 1e-5).contains(Float.math.root(81, 4), 3))
+        #expect(try Tolerance(absolute: 1e-5).contains(Float.math.root(-32, 5), -2))
+        #expect(Float.math.root(-4, 2).isNaN)
+        #expect(Float.math.root(0, 2) == 0)
     }
 
     #if canImport(Darwin) || canImport(Glibc) || canImport(Musl)

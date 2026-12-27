@@ -1,0 +1,737 @@
+[
+  {
+    "place": "Sources/Numeric/Finite/Numeric.Sign+Finite.Enumerable.swift init precondition",
+    "digest": "fed4d016f732ed1e-8a31b09b43edd5e6",
+    "claim": "precondition",
+    "reason": "Finite.Enumerable fixes the signature of init(_unchecked:ordinal:): it can neither throw nor return nothing, and its name hands the condition to the caller, an ordinal below count, which is 3. A caller that does not know its ordinal uses the initializer that returns nil. An exit test holds the exact boundary.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Finite/Numeric.Ternary+Finite.Enumerable.swift init precondition",
+    "digest": "7226fd649ead0e23-59bd1cc95d82e84a",
+    "claim": "precondition",
+    "reason": "Finite.Enumerable fixes the signature of init(_unchecked:ordinal:): it can neither throw nor return nothing, and its name hands the condition to the caller, an ordinal below count, which is 3. A caller that does not know its ordinal uses the initializer that returns nil. An exit test holds the exact boundary.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift expm1 unseen",
+    "digest": "d9997fb92780839c-18c7686b8b25397d",
+    "claim": "safe",
+    "reason": "The body of shim_expm1f in shims.h is one call of the C function expm1 for float, which takes every floating-point value: a result too large for the type is infinite, and minus infinity gives -1, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log1p unseen",
+    "digest": "f67637ffd19ec2ea-ad7217d7fff5649e",
+    "claim": "safe",
+    "reason": "The body of shim_log1pf in shims.h is one call of the C function log1p for float, which takes every floating-point value: -1 gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log2 unseen",
+    "digest": "08d7390829c76283-f106e6fdf53d565a",
+    "claim": "safe",
+    "reason": "The body of shim_log2f in shims.h is one call of the C function log2 for float, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log10 unseen",
+    "digest": "98452179e52d5991-254b2d40102a3c9e",
+    "claim": "safe",
+    "reason": "The body of shim_log10f in shims.h is one call of the C function log10 for float, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tan unseen",
+    "digest": "e782c159b718891e-d08f9e5fd0850f7e",
+    "claim": "safe",
+    "reason": "The body of shim_tanf in shims.h is one call of the C function tan for float, which takes every floating-point value: an infinity gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift asin unseen",
+    "digest": "445ad5e20c058704-d958e7fa1a3bbe58",
+    "claim": "safe",
+    "reason": "The body of shim_asinf in shims.h is one call of the C function asin for float, which takes every floating-point value: an argument outside -1...1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift acos unseen",
+    "digest": "260fdc3e2c6947e8-2a15fd0e1039e9ae",
+    "claim": "safe",
+    "reason": "The body of shim_acosf in shims.h is one call of the C function acos for float, which takes every floating-point value: an argument outside -1...1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atan unseen",
+    "digest": "9096e4fa80e35f92-96998a82a0cab0b6",
+    "claim": "safe",
+    "reason": "The body of shim_atanf in shims.h is one call of the C function atan for float, which takes every floating-point value: an infinity gives a quarter turn, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atan2 unseen",
+    "digest": "1d5e6b3933c02d44-013f5afd621c694c",
+    "claim": "safe",
+    "reason": "The body of shim_atan2f in shims.h is one call of the C function atan2 for float, which takes every floating-point value: two zeros and two infinities have results too, and NaN stops nothing. It reads no memory of the caller, and y and x are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift sinh unseen",
+    "digest": "0d99ca9afde0878b-e2e22951b1afa2c2",
+    "claim": "safe",
+    "reason": "The body of shim_sinhf in shims.h is one call of the C function sinh for float, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cosh unseen",
+    "digest": "6d302be12be404ee-0a0851ca57d7bb88",
+    "claim": "safe",
+    "reason": "The body of shim_coshf in shims.h is one call of the C function cosh for float, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tanh unseen",
+    "digest": "b22bc298d5ac1cd3-d02776de4afb9cc4",
+    "claim": "safe",
+    "reason": "The body of shim_tanhf in shims.h is one call of the C function tanh for float, which takes every floating-point value: an infinity gives 1 with its sign, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift asinh unseen",
+    "digest": "c53c9a76a160f6ab-5a2ebfa4ba0cc28a",
+    "claim": "safe",
+    "reason": "The body of shim_asinhf in shims.h is one call of the C function asinh for float, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift acosh unseen",
+    "digest": "e21b74fdab558583-d294a3102273d57e",
+    "claim": "safe",
+    "reason": "The body of shim_acoshf in shims.h is one call of the C function acosh for float, which takes every floating-point value: an argument below 1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atanh unseen",
+    "digest": "4358f775ace0329e-786ab7d733374e4e",
+    "claim": "safe",
+    "reason": "The body of shim_atanhf in shims.h is one call of the C function atanh for float, which takes every floating-point value: 1 and -1 give an infinity, and an argument beyond them NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift pow unseen",
+    "digest": "de0e539b5078dca1-5736255c1d697056",
+    "claim": "safe",
+    "reason": "The body of shim_powf in shims.h is one call of the C function pow for float, which takes every floating-point value: a negative base with a fraction as exponent gives NaN, and a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and x and y are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cbrt unseen",
+    "digest": "666bba140ba48373-071a72d7d664ab90",
+    "claim": "safe",
+    "reason": "The body of shim_cbrtf in shims.h is one call of the C function cbrt for float, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift root unseen",
+    "digest": "e531025c47e8f6b0-4b70beecd842c730",
+    "claim": "safe",
+    "reason": "The body of shim_cbrtf in shims.h is one call of the C function cbrt for float, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift root unseen",
+    "digest": "e7b9c9361f140b73-4b70beecd842c730",
+    "claim": "safe",
+    "reason": "The body of shim_powf in shims.h is one call of the C function pow for float, which takes every floating-point value: a negative base with a fraction as exponent gives NaN, and a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the magnitude of x and one divided by n are handed over, which is an infinity for an n of 0 and still a value the function takes.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift hypot unseen",
+    "digest": "e9d77c0e6aabecbf-7dba59cfcd74fbb9",
+    "claim": "safe",
+    "reason": "The body of shim_hypotf in shims.h is one call of the C function hypot for float, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and x and y are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp2 unseen",
+    "digest": "8eec5a7d0a1e15c7-7b0ef4d2c64e3be0",
+    "claim": "safe",
+    "reason": "The body of shim_exp2f in shims.h is one call of the C function exp2 for float, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp10 unseen",
+    "digest": "f44884188ccd3910-edeac3f426ccb85f",
+    "claim": "safe",
+    "reason": "The body of shim_exp10f in shims.h is one call of the C function exp10 (pow with a base of 10 where the C library has none) for float, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift erf unseen",
+    "digest": "86989b32ccc37c61-126488471e3d3d3e",
+    "claim": "safe",
+    "reason": "The body of shim_erff in shims.h is one call of the C function erf for float, which takes every floating-point value: an infinity gives 1 with its sign, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift erfc unseen",
+    "digest": "aa42fe8d40922bf5-6aaaeab8e7347bea",
+    "claim": "safe",
+    "reason": "The body of shim_erfcf in shims.h is one call of the C function erfc for float, which takes every floating-point value: plus infinity gives zero and minus infinity 2, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tgamma unseen",
+    "digest": "097a0319e4ab897b-197772d9411bf988",
+    "claim": "safe",
+    "reason": "The body of shim_tgammaf in shims.h is one call of the C function tgamma for float, which takes every floating-point value: zero gives an infinity, and a whole number below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift lgamma unseen",
+    "digest": "ffbe08e0c88178c3-c18fb9146f349af8",
+    "claim": "safe",
+    "reason": "The body of shim_lgammaf in shims.h is one call of the C function lgamma_r (lgamma on Windows) for float, which takes every floating-point value: zero and each whole number below it give plus infinity, and the sign goes into a variable of the shim itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift expm1 unseen",
+    "digest": "aff09e85d9c47246-dcf9b1dac77fdc9c",
+    "claim": "safe",
+    "reason": "The body of shim_expm1 in shims.h is one call of the C function expm1 for double, which takes every floating-point value: a result too large for the type is infinite, and minus infinity gives -1, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log1p unseen",
+    "digest": "4cc4a87dd55a9268-5a10ed5b26f4c54c",
+    "claim": "safe",
+    "reason": "The body of shim_log1p in shims.h is one call of the C function log1p for double, which takes every floating-point value: -1 gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log2 unseen",
+    "digest": "01ca7afb78c54a0b-4553ee3896105b40",
+    "claim": "safe",
+    "reason": "The body of shim_log2 in shims.h is one call of the C function log2 for double, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log10 unseen",
+    "digest": "017f142e17cd0996-24253d7ac6d1a7cc",
+    "claim": "safe",
+    "reason": "The body of shim_log10 in shims.h is one call of the C function log10 for double, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tan unseen",
+    "digest": "012770c159bf76ef-e53fe9ca3256026c",
+    "claim": "safe",
+    "reason": "The body of shim_tan in shims.h is one call of the C function tan for double, which takes every floating-point value: an infinity gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift asin unseen",
+    "digest": "e9639a1031169b8b-c281a5e2e3c4abfe",
+    "claim": "safe",
+    "reason": "The body of shim_asin in shims.h is one call of the C function asin for double, which takes every floating-point value: an argument outside -1...1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift acos unseen",
+    "digest": "eb13fa19ca0204c2-e6db3c43fade75b4",
+    "claim": "safe",
+    "reason": "The body of shim_acos in shims.h is one call of the C function acos for double, which takes every floating-point value: an argument outside -1...1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atan unseen",
+    "digest": "7830ac27306ac6a9-d8d4e3ffa561b498",
+    "claim": "safe",
+    "reason": "The body of shim_atan in shims.h is one call of the C function atan for double, which takes every floating-point value: an infinity gives a quarter turn, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atan2 unseen",
+    "digest": "c8b813a43e0b914e-e052ff43353cb75a",
+    "claim": "safe",
+    "reason": "The body of shim_atan2 in shims.h is one call of the C function atan2 for double, which takes every floating-point value: two zeros and two infinities have results too, and NaN stops nothing. It reads no memory of the caller, and y and x are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift sinh unseen",
+    "digest": "a707871f35c749f1-e97124d2b842ce9c",
+    "claim": "safe",
+    "reason": "The body of shim_sinh in shims.h is one call of the C function sinh for double, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cosh unseen",
+    "digest": "318a9bf1c0929cc9-2a9ad01f6d634ce2",
+    "claim": "safe",
+    "reason": "The body of shim_cosh in shims.h is one call of the C function cosh for double, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tanh unseen",
+    "digest": "34d4805dae98d7d5-683370f3571bcd8e",
+    "claim": "safe",
+    "reason": "The body of shim_tanh in shims.h is one call of the C function tanh for double, which takes every floating-point value: an infinity gives 1 with its sign, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift asinh unseen",
+    "digest": "80dcc4ccbb0105a1-fdeed77f02cc39d4",
+    "claim": "safe",
+    "reason": "The body of shim_asinh in shims.h is one call of the C function asinh for double, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift acosh unseen",
+    "digest": "bca6ae5b6c133f04-a67b5e6a4fd3188e",
+    "claim": "safe",
+    "reason": "The body of shim_acosh in shims.h is one call of the C function acosh for double, which takes every floating-point value: an argument below 1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atanh unseen",
+    "digest": "341724b6efcb7f47-ff3654a52866c27a",
+    "claim": "safe",
+    "reason": "The body of shim_atanh in shims.h is one call of the C function atanh for double, which takes every floating-point value: 1 and -1 give an infinity, and an argument beyond them NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift pow unseen",
+    "digest": "4ea3fad3e4bd0ead-4c1101a047033c78",
+    "claim": "safe",
+    "reason": "The body of shim_pow in shims.h is one call of the C function pow for double, which takes every floating-point value: a negative base with a fraction as exponent gives NaN, and a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and x and y are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cbrt unseen",
+    "digest": "3b2d034d06a5336b-76177845849c22d6",
+    "claim": "safe",
+    "reason": "The body of shim_cbrt in shims.h is one call of the C function cbrt for double, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift root unseen",
+    "digest": "c48485f0a4cce5d8-52018356c0257e42",
+    "claim": "safe",
+    "reason": "The body of shim_cbrt in shims.h is one call of the C function cbrt for double, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift root unseen",
+    "digest": "dd0dc49bea1445ac-52018356c0257e42",
+    "claim": "safe",
+    "reason": "The body of shim_pow in shims.h is one call of the C function pow for double, which takes every floating-point value: a negative base with a fraction as exponent gives NaN, and a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the magnitude of x and one divided by n are handed over, which is an infinity for an n of 0 and still a value the function takes.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift hypot unseen",
+    "digest": "59f49662d6a0ccc8-40fb5fec5fd0e62c",
+    "claim": "safe",
+    "reason": "The body of shim_hypot in shims.h is one call of the C function hypot for double, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and x and y are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp2 unseen",
+    "digest": "1d6b931ab235d6df-0f31db6d6cd30376",
+    "claim": "safe",
+    "reason": "The body of shim_exp2 in shims.h is one call of the C function exp2 for double, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp10 unseen",
+    "digest": "60ae617c2d5e59a6-d2a1d572c5ecb640",
+    "claim": "safe",
+    "reason": "The body of shim_exp10 in shims.h is one call of the C function exp10 (pow with a base of 10 where the C library has none) for double, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift erf unseen",
+    "digest": "22ada6e421635838-22a96b25b1f94dfc",
+    "claim": "safe",
+    "reason": "The body of shim_erf in shims.h is one call of the C function erf for double, which takes every floating-point value: an infinity gives 1 with its sign, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift erfc unseen",
+    "digest": "81db721adc365baa-737e1622def815e0",
+    "claim": "safe",
+    "reason": "The body of shim_erfc in shims.h is one call of the C function erfc for double, which takes every floating-point value: plus infinity gives zero and minus infinity 2, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tgamma unseen",
+    "digest": "c701752659686401-a00556a02bd88b12",
+    "claim": "safe",
+    "reason": "The body of shim_tgamma in shims.h is one call of the C function tgamma for double, which takes every floating-point value: zero gives an infinity, and a whole number below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift lgamma unseen",
+    "digest": "dc967734c129245e-85d0f0e4eaae6092",
+    "claim": "safe",
+    "reason": "The body of shim_lgamma in shims.h is one call of the C function lgamma_r (lgamma on Windows) for double, which takes every floating-point value: zero and each whole number below it give plus infinity, and the sign goes into a variable of the shim itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp unseen",
+    "digest": "45a3b966c14a7336-ccad9320d9d38e74",
+    "claim": "safe",
+    "reason": "The body of shim_expl in shims.h is one call of the C function exp for long double, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift expm1 unseen",
+    "digest": "2eb59c0170971dd3-7315265b833a875c",
+    "claim": "safe",
+    "reason": "The body of shim_expm1l in shims.h is one call of the C function expm1 for long double, which takes every floating-point value: a result too large for the type is infinite, and minus infinity gives -1, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log unseen",
+    "digest": "ac3ede7355cf142f-8ba20de0bfc5bbc4",
+    "claim": "safe",
+    "reason": "The body of shim_logl in shims.h is one call of the C function log for long double, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log1p unseen",
+    "digest": "8e08502283a037bd-39056072f4ec1620",
+    "claim": "safe",
+    "reason": "The body of shim_log1pl in shims.h is one call of the C function log1p for long double, which takes every floating-point value: -1 gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log2 unseen",
+    "digest": "1ff81e446dac814e-1a3448841f0ec0d0",
+    "claim": "safe",
+    "reason": "The body of shim_log2l in shims.h is one call of the C function log2 for long double, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift log10 unseen",
+    "digest": "cd1271a8d43f6d4c-d97a554bcd873b20",
+    "claim": "safe",
+    "reason": "The body of shim_log10l in shims.h is one call of the C function log10 for long double, which takes every floating-point value: zero gives minus infinity, and an argument below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift sin unseen",
+    "digest": "91b345fc39c0aa81-eba249c0efa87184",
+    "claim": "safe",
+    "reason": "The body of shim_sinl in shims.h is one call of the C function sin for long double, which takes every floating-point value: an infinity gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cos unseen",
+    "digest": "a65402af41babdb0-c5aa5fcb8043e24c",
+    "claim": "safe",
+    "reason": "The body of shim_cosl in shims.h is one call of the C function cos for long double, which takes every floating-point value: an infinity gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tan unseen",
+    "digest": "6e9430d6c7543eb9-95938c3631cbc708",
+    "claim": "safe",
+    "reason": "The body of shim_tanl in shims.h is one call of the C function tan for long double, which takes every floating-point value: an infinity gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift asin unseen",
+    "digest": "8998251b80b2df16-a35ab4e355346cb6",
+    "claim": "safe",
+    "reason": "The body of shim_asinl in shims.h is one call of the C function asin for long double, which takes every floating-point value: an argument outside -1...1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift acos unseen",
+    "digest": "a3b35862dcb3b2ec-1338109ce29af58c",
+    "claim": "safe",
+    "reason": "The body of shim_acosl in shims.h is one call of the C function acos for long double, which takes every floating-point value: an argument outside -1...1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atan unseen",
+    "digest": "6864d1d92fb8002d-dcc247abffe9f0dc",
+    "claim": "safe",
+    "reason": "The body of shim_atanl in shims.h is one call of the C function atan for long double, which takes every floating-point value: an infinity gives a quarter turn, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift sinh unseen",
+    "digest": "f60c7c701641f23f-b325c52731a230c8",
+    "claim": "safe",
+    "reason": "The body of shim_sinhl in shims.h is one call of the C function sinh for long double, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cosh unseen",
+    "digest": "6a22f394796fd503-2e06ebcf786b4016",
+    "claim": "safe",
+    "reason": "The body of shim_coshl in shims.h is one call of the C function cosh for long double, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tanh unseen",
+    "digest": "1ba7e833dd45aae4-eb199e7b48fa18c2",
+    "claim": "safe",
+    "reason": "The body of shim_tanhl in shims.h is one call of the C function tanh for long double, which takes every floating-point value: an infinity gives 1 with its sign, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift asinh unseen",
+    "digest": "3eee36cb7a7e5d82-068e0d200c0173c4",
+    "claim": "safe",
+    "reason": "The body of shim_asinhl in shims.h is one call of the C function asinh for long double, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift acosh unseen",
+    "digest": "cb228ee6060cab6c-0824d3c4dd981f88",
+    "claim": "safe",
+    "reason": "The body of shim_acoshl in shims.h is one call of the C function acosh for long double, which takes every floating-point value: an argument below 1 gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atanh unseen",
+    "digest": "7e65575dccb0df62-27c5d3d180cf7cb0",
+    "claim": "safe",
+    "reason": "The body of shim_atanhl in shims.h is one call of the C function atanh for long double, which takes every floating-point value: 1 and -1 give an infinity, and an argument beyond them NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift cbrt unseen",
+    "digest": "06fa1f7f4dbd08e9-d495992b681f7abe",
+    "claim": "safe",
+    "reason": "The body of shim_cbrtl in shims.h is one call of the C function cbrt for long double, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp2 unseen",
+    "digest": "a9797cfb9e0e9d26-4a04db82e551cade",
+    "claim": "safe",
+    "reason": "The body of shim_exp2l in shims.h is one call of the C function exp2 for long double, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift exp10 unseen",
+    "digest": "d414e4da6649e28f-3e351d47e412daed",
+    "claim": "safe",
+    "reason": "The body of shim_exp10l in shims.h is one call of the C function exp10 (pow with a base of 10 where the C library has none) for long double, which takes every floating-point value: a result too large for the type is infinite, and one too small is zero, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift erf unseen",
+    "digest": "8cf6c13d76ca0dd6-d659ad1694192880",
+    "claim": "safe",
+    "reason": "The body of shim_erfl in shims.h is one call of the C function erf for long double, which takes every floating-point value: an infinity gives 1 with its sign, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift erfc unseen",
+    "digest": "4c6ea1cadb278d9b-0d56308a819fde30",
+    "claim": "safe",
+    "reason": "The body of shim_erfcl in shims.h is one call of the C function erfc for long double, which takes every floating-point value: plus infinity gives zero and minus infinity 2, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift tgamma unseen",
+    "digest": "017c0e46ec7f7d1d-944b2fdff991a7e6",
+    "claim": "safe",
+    "reason": "The body of shim_tgammal in shims.h is one call of the C function tgamma for long double, which takes every floating-point value: zero gives an infinity, and a whole number below it NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift lgamma unseen",
+    "digest": "cef8bb6eeb8663ae-fe029de43f3ca496",
+    "claim": "safe",
+    "reason": "The body of shim_lgammal in shims.h is one call of the C function lgamma_r (lgamma on Windows) for long double, which takes every floating-point value: zero and each whole number below it give plus infinity, and the sign goes into a variable of the shim itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift sqrt unseen",
+    "digest": "e3dee3445284d01a-4297fdd2cc87a668",
+    "claim": "safe",
+    "reason": "The body of shim_sqrtl in shims.h is one call of the C function sqrt for long double, which takes every floating-point value: an argument below zero gives NaN, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift atan2 unseen",
+    "digest": "958f4f43f54314b5-c3801b72b8d75195",
+    "claim": "safe",
+    "reason": "The body of shim_atan2l in shims.h is one call of the C function atan2 for long double, which takes every floating-point value: two zeros and two infinities have results too, and NaN stops nothing. It reads no memory of the caller, and y and x are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift pow unseen",
+    "digest": "ca1e839ac0435fbc-d424c19b875edabb",
+    "claim": "safe",
+    "reason": "The body of shim_powl in shims.h is one call of the C function pow for long double, which takes every floating-point value: a negative base with a fraction as exponent gives NaN, and a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and x and y are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift hypot unseen",
+    "digest": "4d66912378bdfb43-8a1faf839afc77e3",
+    "claim": "safe",
+    "reason": "The body of shim_hypotl in shims.h is one call of the C function hypot for long double, which takes every floating-point value: a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and x and y are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift root unseen",
+    "digest": "a87a3101c55b5e47-ece25b0e9b00b2fe",
+    "claim": "safe",
+    "reason": "The body of shim_cbrtl in shims.h is one call of the C function cbrt for long double, which takes every floating-point value: an infinity gives itself, and NaN stops nothing. It reads no memory of the caller, and the parameter x is handed over as it came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift root unseen",
+    "digest": "f65ccafa9243990d-ece25b0e9b00b2fe",
+    "claim": "safe",
+    "reason": "The body of shim_powl in shims.h is one call of the C function pow for long double, which takes every floating-point value: a negative base with a fraction as exponent gives NaN, and a result too large for the type is infinite, and NaN stops nothing. It reads no memory of the caller, and the magnitude of x and one divided by n are handed over, which is an infinity for an n of 0 and still a value the function takes.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift sum unseen",
+    "digest": "f26bf0c63d973aa0",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_add in shims.h is one floating-point addition of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift product unseen",
+    "digest": "0ca25470d1339c2c",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_mul in shims.h is one floating-point multiplication of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift sum unseen",
+    "digest": "22a415e2e85aeb5a",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_addf in shims.h is one floating-point addition of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift product unseen",
+    "digest": "d25f39f81371e8b5",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_mulf in shims.h is one floating-point multiplication of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift sum unseen",
+    "digest": "62a22c13d2a090c4",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_addf16 in shims.h is one floating-point addition of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift product unseen",
+    "digest": "68c4eb3bff9f8f02",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_mulf16 in shims.h is one floating-point multiplication of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift sum unseen",
+    "digest": "c709eb078b45cded",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_addl in shims.h is one floating-point addition of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Relaxed.swift product unseen",
+    "digest": "4c4966c249384465",
+    "claim": "safe",
+    "reason": "The body of shim_relaxed_mull in shims.h is one floating-point multiplication of its two arguments, whose pragma only lets the compiler reorder it. It takes every value: a result too large for the type is infinite, and NaN gives NaN. It reads no memory, and a and b are handed over as they came.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.swift identical index",
+    "digest": "07652f5235cb1b84",
+    "claim": "safe",
+    "reason": "lane comes from `for lane in a.indices` around this line. a and b are both of the type V, whose number of lanes is part of the type, so each index of a is one of b, and nothing changes either vector.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.swift identical index",
+    "digest": "673ba9e5c8194873",
+    "claim": "safe",
+    "reason": "lane comes from `for lane in a.indices` around this line. a and b are both of the type V, whose number of lanes is part of the type, so each index of a is one of b, and nothing changes either vector.",
+    "writer": 9691
+  },
+  {
+    "place": "Tests/Numeric Tests/Numeric.Math.Accessor where T == Double Tests.swift import Glibc preconcurrency",
+    "digest": "a725c782093a243f",
+    "claim": "confined",
+    "writer": 9691,
+    "reason": "The import is only for signgam, a global variable of the C library that the test has to read to show that lgamma leaves it alone. No lock, actor or atomic can own a variable that C declares, and Swift refuses every use of it without this. Only this one synchronous test in the process names it, so one thread writes and reads it, and the package calls the form of lgamma that does not touch it."
+  },
+  {
+    "place": "Tests/Numeric Tests/Numeric.Math.Accessor where T == Double Tests.swift import Darwin preconcurrency",
+    "digest": "47139773eec6c705",
+    "claim": "confined",
+    "writer": 9691,
+    "reason": "The import is only for signgam, a global variable of the C library that the test has to read to show that lgamma leaves it alone. No lock, actor or atomic can own a variable that C declares, and Swift refuses every use of it without this. Only this one synchronous test in the process names it, so one thread writes and reads it, and the package calls the form of lgamma that does not touch it."
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.Exponential.swift Numeric.Math.Exponential.exp comparison",
+    "digest": "0dfaaddddf386329",
+    "claim": "unnoticeable",
+    "reason": "Only 700 and -700 change sides. exact(_:) gives the correctly rounded value there, and the quick path gives a value only where settled(_:_:within:) shows that its error cannot change the rounding, and else hands over to exact(_:). So both sides give the same number.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.Trigonometric.swift Numeric.Math.Trigonometric.quick comparison",
+    "digest": "a2c377a49b2138ce",
+    "claim": "unnoticeable",
+    "reason": "Only 1.5e6 and -1.5e6 change sides. The quick path gives a value only where settled(_:_:within:) shows that its error cannot change the rounding, and else gives nil, after which sin(_:) and cos(_:) call exact(_:cosine:). So both sides give the same number.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.Trigonometric.swift Numeric.Math.Trigonometric.reduce comparison",
+    "digest": "dd4f3555fd832756",
+    "claim": "unnoticeable",
+    "reason": "Only 1.5e6 and -1.5e6 change sides. There both ways of reduce(_:) give the quadrant and the angle with more than 100 correct bits: the first is exact for a whole number of quarter turns below 2 to the 20th, which 1.5e6 has, and the second reads six words of 2 / pi. exact(_:cosine:) rounds both to the same number.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.exp call",
+    "digest": "dca19a21e3046f06",
+    "claim": "unnoticeable",
+    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.sin call",
+    "digest": "298c83a0f3518f31",
+    "claim": "unnoticeable",
+    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.cos call",
+    "digest": "b888ee5739acf05c",
+    "claim": "unnoticeable",
+    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.atan2 call",
+    "digest": "dd125314f4166af9",
+    "claim": "unnoticeable",
+    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
+    "writer": 9691
+  },
+  {
+    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.pow call",
+    "digest": "4382c3ab63f1a8ec",
+    "claim": "unnoticeable",
+    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
+    "writer": 9691
+  }
+]

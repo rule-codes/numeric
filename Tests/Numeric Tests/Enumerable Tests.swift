@@ -80,4 +80,23 @@
         }
     }
 
+    #if !(os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || os(Android) || os(WASI))
+        extension `Enumerable Tests`.`Edge Case` {
+            @Test(.timeLimit(.minutes(1)))
+            func `an unchecked sign stops the program from ordinal three on`() async {
+                #expect(Numeric.Sign(_unchecked: (), ordinal: Ordinal(UInt(2))) == .zero)
+                await #expect(processExitsWith: .failure) {
+                    _ = Numeric.Sign(_unchecked: (), ordinal: Ordinal(UInt(3)))
+                }
+            }
+
+            @Test(.timeLimit(.minutes(1)))
+            func `an unchecked ternary stops the program from ordinal three on`() async {
+                #expect(Numeric.Ternary(_unchecked: (), ordinal: Ordinal(UInt(2))) == .positive)
+                await #expect(processExitsWith: .failure) {
+                    _ = Numeric.Ternary(_unchecked: (), ordinal: Ordinal(UInt(3)))
+                }
+            }
+        }
+    #endif
 #endif

@@ -7,8 +7,9 @@ extension Numeric.Math.Exponential {
     @usableFromInline
     static func exp(_ x: Double) -> Double {
         guard x.magnitude < 700, x != 0 else { return exact(x) }
-        let k = (x * inverse).rounded(.toNearestOrEven)
-        let index = Int(k)
+        let nearest = Numeric.Math.Nearest(x * inverse)
+        let k = nearest.value
+        let index = nearest.integer
         var r = Numeric.Math.Pair(x - k * step[0])
         r += Numeric.Math.Pair.product(-k, step[1])
         r += -k * step[2]
@@ -27,19 +28,20 @@ extension Numeric.Math.Exponential {
         if x > 709.79 { return .infinity }
         if x < -745.2 { return 0 }
         if x == 0 { return 1 }
-        let k = (x * inverse).rounded(.toNearestOrEven)
-        let index = Int(k)
+        let nearest = Numeric.Math.Nearest(x * inverse)
+        let k = nearest.value
+        let index = nearest.integer
         var r = Numeric.Math.Pair(x - k * step[0])
         r += Numeric.Math.Pair.product(-k, step[1])
         r += -k * step[2]
         let h = r.high
         var tail = factorials[11].high
-        for n in [10, 9, 8, 7, 6] {
-            tail = factorials[n].high + h * tail
+        for n in 0..<5 {
+            tail = factorials[10 - n].high + h * tail
         }
         var series = factorials[5] + r * Numeric.Math.Pair(tail)
-        for n in [4, 3, 2, 1, 0] {
-            series = factorials[n] + r * series
+        for n in 0..<5 {
+            series = factorials[4 - n] + r * series
         }
         return scaled(powers[index & 127] * series, by: index >> 7)
     }
@@ -48,18 +50,17 @@ extension Numeric.Math.Exponential {
         if power > 1000 {
             return Double(sign: .plus, exponent: power - 1000, significand: y.high + y.low) * Double(sign: .plus, exponent: 1000, significand: 1)
         }
-        if Int(y.high.exponent) + power >= -1022 {
+        if Int(y.high.exponent) &+ power >= -1022 {
             return Double(sign: .plus, exponent: power, significand: y.high + y.low)
         }
         let shift = power + 1074
         let high = Double(sign: .plus, exponent: shift, significand: y.high)
         let low = Double(sign: .plus, exponent: shift, significand: y.low)
         var whole = high.rounded(.toNearestOrEven)
-        let rest = (high - whole) + low
-        let odd = whole.truncatingRemainder(dividingBy: 2) != 0
-        if rest > 0.5 || (rest == 0.5 && odd) {
+        let rest = high - whole
+        if rest == 0.5 && low > 0 {
             whole += 1
-        } else if rest < -0.5 || (rest == -0.5 && odd) {
+        } else if rest == -0.5 && low < 0 {
             whole -= 1
         }
         return Double(sign: .plus, exponent: -1074, significand: whole)
@@ -67,9 +68,9 @@ extension Numeric.Math.Exponential {
 
     static let inverse = Double(bitPattern: 0x4067_1547_652B_82FE)
 
-    static let step: [Double] = [Double(bitPattern: 0x3F76_2E42_FF00_0000), Double(bitPattern: 0xBD57_1843_2A20_0000), Double(bitPattern: 0x3B33_C767_3007_E5ED)]
+    static let step: InlineArray<3, Double> = [Double(bitPattern: 0x3F76_2E42_FF00_0000), Double(bitPattern: 0xBD57_1843_2A20_0000), Double(bitPattern: 0x3B33_C767_3007_E5ED)]
 
-    static let factorials: [Numeric.Math.Pair] = [
+    static let factorials: InlineArray<12, Numeric.Math.Pair> = [
         .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0x3FE0_0000_0000_0000, 0x0000_0000_0000_0000),
@@ -84,7 +85,7 @@ extension Numeric.Math.Exponential {
         .init(bits: 0x3E5A_E645_67F5_44E4, 0xBAFC_062E_06D1_F209),
     ]
 
-    static let powers: [Numeric.Math.Pair] = [
+    static let powers: InlineArray<128, Numeric.Math.Pair> = [
         .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0x3FF0_163D_A9FB_3335, 0x3C9B_6129_9AB8_CDB7),
         .init(bits: 0x3FF0_2C9A_3E77_8061, 0xBC71_9083_535B_085D),

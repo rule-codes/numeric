@@ -48,5 +48,6 @@ struct `Smoothstep Tests` {
         #expect(Double.math.smoothstep(9, from: 10, to: 10) == 0)
         #expect(Double.math.smoothstep(10, from: 10, to: 10) == 1)
         #expect(Double.math.smoothstep(11, from: 10, to: 10) == 1)
+        #expect(Double.math.smoothstep(.nan, from: 10, to: 10).isNaN)
     }
 }

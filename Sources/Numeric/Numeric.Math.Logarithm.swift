@@ -6,13 +6,13 @@ extension Numeric.Math {
 extension Numeric.Math.Logarithm {
     @usableFromInline
     static func log(_ x: Double) -> Double {
-        guard x.isNormal, x > 0 else { return exact(x) }
+        guard x > 0 else { return exact(x) }
         var m = x.significand
-        var power = Int(x.exponent)
-        let entry = table[Int((m - 1) * 128)]
+        var exponent = Double(x.exponent)
+        let entry = table[place(m) & 127]
         if entry.halved {
             m *= 0.5
-            power += 1
+            exponent += 1
         }
         let r: Numeric.Math.Pair
         if entry.inverse == 1 {
@@ -25,7 +25,6 @@ extension Numeric.Math.Logarithm {
         let square = Numeric.Math.Pair.product(h, h)
         let half = Numeric.Math.Pair(-0.5 * square.high, -0.5 * square.low)
         let rest = h * square.high * (1.0 / 3 + h * (-0.25 + h * (0.2 + h * (-1.0 / 6 + h * (1.0 / 7 + h * (-0.125 + h / 9))))))
-        let exponent = Double(power)
         let first = Numeric.Math.Pair.sum(exponent * two[0], entry.logarithm.high)
         let second = Numeric.Math.Pair.sum(first.high, h)
         let third = Numeric.Math.Pair.sum(second.high, half.high)
@@ -38,13 +37,12 @@ extension Numeric.Math.Logarithm {
         if x.isNaN || x < 0 { return .nan }
         if x == 0 { return -.infinity }
         if x == .infinity { return x }
-        var (value, power) = x < .leastNormalMagnitude ? (x * Double(sign: .plus, exponent: 54, significand: 1), -54) : (x, 0)
-        var m = value.significand
-        power += Int(value.exponent)
-        let entry = table[Int((m - 1) * 128)]
+        var m = x.significand
+        var exponent = Double(x.exponent)
+        let entry = table[place(m) & 127]
         if entry.halved {
             m *= 0.5
-            power += 1
+            exponent += 1
         }
         let r: Numeric.Math.Pair
         if entry.inverse == 1 {
@@ -55,26 +53,28 @@ extension Numeric.Math.Logarithm {
         }
         let h = r.high
         var tail = 0.0
-        for n in stride(from: 20, through: 9, by: -1) {
-            tail = (n % 2 == 1 ? 1 / Double(n) : -1 / Double(n)) + h * tail
+        for n in 0..<6 {
+            tail = 1 / Double(19 - 2 * n) + h * (-1 / Double(20 - 2 * n) + h * tail)
         }
         var series = Numeric.Math.Pair(tail)
-        for n in stride(from: 8, through: 1, by: -1) {
-            series = coefficients[n - 1] + r * series
+        for n in 0..<8 {
+            series = coefficients[7 - n] + r * series
         }
-        let exponent = Double(power)
         var total = Numeric.Math.Pair(exponent * two[0])
         total += Numeric.Math.Pair.product(exponent, two[1])
         total += exponent * two[2]
         total += entry.logarithm
         total += r * series
-        value = total.high + total.low
-        return value
+        return total.high + total.low
     }
 
-    static let two: [Double] = [Double(bitPattern: 0x3FE6_2E42_FEFA_3800), Double(bitPattern: 0x3D2E_F357_93C7_6800), Double(bitPattern: 0xBA59_FF03_4254_2FC3)]
+    static func place(_ significand: Double) -> Int {
+        Int(truncatingIfNeeded: significand.significandBitPattern >> 45)
+    }
 
-    static let coefficients: [Numeric.Math.Pair] = [
+    static let two: InlineArray<3, Double> = [Double(bitPattern: 0x3FE6_2E42_FEFA_3800), Double(bitPattern: 0x3D2E_F357_93C7_6800), Double(bitPattern: 0xBA59_FF03_4254_2FC3)]
+
+    static let coefficients: InlineArray<8, Numeric.Math.Pair> = [
         .init(bits: 0x3FF0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0xBFE0_0000_0000_0000, 0x0000_0000_0000_0000),
         .init(bits: 0x3FD5_5555_5555_5555, 0x3C75_5555_5555_5555),
@@ -85,7 +85,7 @@ extension Numeric.Math.Logarithm {
         .init(bits: 0xBFC0_0000_0000_0000, 0x0000_0000_0000_0000),
     ]
 
-    static let table: [Numeric.Math.Logarithm.Entry] = [
+    static let table: InlineArray<128, Numeric.Math.Logarithm.Entry> = [
         .init(inverse: Double(bitPattern: 0x3FF0_0000_0000_0000), logarithm: .init(bits: 0x0000_0000_0000_0000, 0x0000_0000_0000_0000), halved: false),
         .init(inverse: Double(bitPattern: 0x3FEF_A11C_AA01_FA12), logarithm: .init(bits: 0x3F87_DC47_5F81_0A69, 0x3C27_4944_BC16_1072), halved: false),
         .init(inverse: Double(bitPattern: 0x3FEF_6310_ACA0_DBB5), logarithm: .init(bits: 0x3F93_CEA4_4346_A584, 0xBC28_65AD_4815_9D00), halved: false),

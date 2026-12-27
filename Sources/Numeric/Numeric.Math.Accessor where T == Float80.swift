@@ -97,7 +97,7 @@
             if x >= 0 { return .plus }
             let truncated = x.rounded(.towardZero)
             if truncated == x { return .plus }
-            return truncated.truncatingRemainder(dividingBy: 2) == 0 ? .minus : .plus
+            return (truncated / 2).rounded(.towardZero) * 2 == truncated ? .minus : .plus
         }
     }
 #endif
