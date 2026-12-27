@@ -72,7 +72,8 @@ let package = Package(
                 .product(name: "Pair", package: "pair"),
                 .target(name: "Numeric Shims"),
             ],
-            path: "Sources/Numeric"
+            path: "Sources/Numeric",
+            swiftSettings: [.enableExperimentalFeature("Extern")]
         ),
         .target(
             name: "Numeric Shims",
