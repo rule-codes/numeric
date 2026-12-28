@@ -1,3 +1,4 @@
+import Random
 import Testing
 
 @testable import Numeric
@@ -218,12 +219,9 @@ struct `Rounding Tests` {
 
     @Test
     func `the quick path of each function gives exactly what the exact path gives`() {
-        var state: UInt64 = 0x5EED
+        var generator = Random.Splitmix64(seed: 0x5EED)
         for _ in 0..<10_000 {
-            state &+= 0x9E37_79B9_7F4A_7C15
-            var bits = (state ^ (state >> 30)) &* 0xBF58_476D_1CE4_E5B9
-            bits = (bits ^ (bits >> 27)) &* 0x94D0_49BB_1331_11EB
-            bits ^= bits >> 31
+            let bits = generator.next()
             let unit = Double(bits >> 11) * 0x1p-53
             let exponent = Double(sign: .plus, exponent: Int(bits & 0x3F) - 30, significand: 1)
             let wide = (unit * 2 - 1) * exponent
