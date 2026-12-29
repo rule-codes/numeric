@@ -698,40 +698,5 @@
     "claim": "unnoticeable",
     "reason": "Only 1.5e6 and -1.5e6 change sides. There both ways of reduce(_:) give the quadrant and the angle with more than 100 correct bits: the first is exact for a whole number of quarter turns below 2 to the 20th, which 1.5e6 has, and the second reads six words of 2 / pi. exact(_:cosine:) rounds both to the same number.",
     "writer": 9691
-  },
-  {
-    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.exp call",
-    "digest": "dca19a21e3046f06",
-    "claim": "unnoticeable",
-    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
-    "writer": 9691
-  },
-  {
-    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.sin call",
-    "digest": "298c83a0f3518f31",
-    "claim": "unnoticeable",
-    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
-    "writer": 9691
-  },
-  {
-    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.cos call",
-    "digest": "b888ee5739acf05c",
-    "claim": "unnoticeable",
-    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
-    "writer": 9691
-  },
-  {
-    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.atan2 call",
-    "digest": "dd125314f4166af9",
-    "claim": "unnoticeable",
-    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
-    "writer": 9691
-  },
-  {
-    "place": "Sources/Numeric/Numeric.Math.swift Numeric.Math.pow call",
-    "digest": "4382c3ab63f1a8ec",
-    "claim": "unnoticeable",
-    "reason": "The line stands under #if SHADER, which only `rule codes shader` sets, when it writes the kernels in the language of a GPU. No build of the package or of its tests compiles it, so the change is not in any program a test can run; the tests run the line of the other branch.",
-    "writer": 9691
   }
 ]
