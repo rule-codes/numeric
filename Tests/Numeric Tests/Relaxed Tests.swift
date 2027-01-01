@@ -1,4 +1,5 @@
 import Numeric
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Relaxed Tests` {}
@@ -183,8 +184,8 @@ extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations
         }
     #endif
 
-    #if !DEBUG && (arch(x86_64) || arch(arm64))
-        @Test
+    #if arch(x86_64) || arch(arm64)
+        @Test(.optimized)
         func `An optimized sum of many values takes them in another order than the strict sum`() {
             let values: [Float] = (0..<4096).map { 1 / Float($0 + 1) }
             #expect(values.reduce(0, Numeric::Numeric.Relaxed.sum) != values.reduce(0, +))
