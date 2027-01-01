@@ -94,7 +94,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Tolerance", package: "tolerance"),
                 .product(name: "Random", package: "random"),
-                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Finite"])),
             ],
             path: "Tests/Numeric Tests"
         ),
