@@ -11,8 +11,6 @@ extension `Optionator Tests` {
     @Suite struct `Unit tests` {}
 
     @Suite struct `Integration tests` {}
-
-    @Suite(.serialized) struct `Performance tests` {}
 }
 
 extension `Optionator Tests`.`Unit tests` {

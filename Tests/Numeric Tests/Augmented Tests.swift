@@ -15,8 +15,6 @@ extension `Augmented Tests`.`Augmented arithmetic forwards to the owning operati
     @Suite struct `Edge cases` {}
 
     @Suite struct `Integration tests` {}
-
-    @Suite(.serialized) struct `Performance tests` {}
 }
 
 extension `Augmented Tests`.`Augmented arithmetic forwards to the owning operations`.`Unit tests` {

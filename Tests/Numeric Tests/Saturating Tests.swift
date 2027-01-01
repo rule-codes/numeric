@@ -15,8 +15,6 @@ extension `Saturating Tests`.`Saturating arithmetic clamps at storage boundaries
     @Suite struct `Edge cases` {}
 
     @Suite struct `Integration tests` {}
-
-    @Suite(.serialized) struct `Performance tests` {}
 }
 
 extension `Saturating Tests`.`Saturating arithmetic clamps at storage boundaries`.`Unit tests` {

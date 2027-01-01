@@ -15,8 +15,6 @@ extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations
     @Suite struct `Edge cases` {}
 
     @Suite struct `Integration tests` {}
-
-    @Suite(.serialized) struct `Performance tests` {}
 }
 
 extension `Relaxed Tests`.`Relaxed arithmetic may change the order of operations and never one alone`.`Unit tests` {
