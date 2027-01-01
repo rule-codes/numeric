@@ -5,6 +5,7 @@
     import Ordinal
     import Tagged
     import Numeric
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite
@@ -82,7 +83,7 @@
 
     #if !(os(iOS) || os(tvOS) || os(watchOS) || os(visionOS) || os(Android) || os(WASI))
         extension `Enumerable Tests`.`Edge Case` {
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `an unchecked sign stops the program from ordinal three on`() async {
                 #expect(Numeric.Sign(_unchecked: (), ordinal: Ordinal(UInt(2))) == .zero)
                 await #expect(processExitsWith: .failure) {
@@ -90,7 +91,7 @@
                 }
             }
 
-            @Test(.timeLimit(.minutes(1)))
+            @Test(.hang)
             func `an unchecked ternary stops the program from ordinal three on`() async {
                 #expect(Numeric.Ternary(_unchecked: (), ordinal: Ordinal(UInt(2))) == .positive)
                 await #expect(processExitsWith: .failure) {

@@ -51,6 +51,7 @@ let package = Package(
             branch: "main"
         ),
         .package(url: "https://github.com/rule-codes/random", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -93,6 +94,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Tolerance", package: "tolerance"),
                 .product(name: "Random", package: "random"),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Numeric Tests"
         ),
