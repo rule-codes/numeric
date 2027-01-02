@@ -14,6 +14,7 @@ let package = Package(
     products: [
         .library(name: "Numeric", targets: ["Numeric"]),
         .library(name: "Numeric Symmetry", targets: ["Numeric Symmetry"]),
+        .library(name: "Numeric Test Support", targets: ["Numeric Test Support"]),
     ],
     traits: [
         .trait(name: "Finite", description: "Numeric Finite integration"),
@@ -82,9 +83,17 @@ let package = Package(
             path: "Sources/Numeric Shims",
             publicHeadersPath: "include"
         ),
+        .target(
+            name: "Numeric Test Support",
+            dependencies: [
+                .target(name: "Numeric")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Numeric Tests",
             dependencies: [
+                .target(name: "Numeric Test Support"),
                 .target(name: "Numeric"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Complex", package: "complex", condition: .when(traits: ["Complex"])),
