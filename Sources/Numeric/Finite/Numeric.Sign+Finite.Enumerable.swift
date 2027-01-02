@@ -8,14 +8,14 @@
     extension Numeric.Sign: Finite.Enumerable {
 
         @inlinable
-        public static var count: Cardinal { Cardinal(UInt(3)) }
+        public static var count: Cardinal { Cardinal(3) }
 
         @inlinable
         public var ordinal: Ordinal {
             switch self {
-            case .positive: Ordinal(UInt(0))
-            case .negative: Ordinal(UInt(1))
-            case .zero: Ordinal(UInt(2))
+            case .positive: Ordinal(0)
+            case .negative: Ordinal(1)
+            case .zero: Ordinal(2)
             }
         }
 

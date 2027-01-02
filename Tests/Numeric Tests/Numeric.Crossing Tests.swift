@@ -11,7 +11,7 @@ import Testing
 
     @Test func `the counts are cardinals`() throws {
         let steps: Cardinal = 8
-        let rounds = Cardinal(UInt(40))
+        let rounds = Cardinal(40)
         let place = try #require(
             Numeric.Crossing.first(after: 0.0, through: 1.0, steps: steps, rounds: rounds) { 0.3 - $0 }
         )
